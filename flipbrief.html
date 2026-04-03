@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlipBrief India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --red: #E12828; --bg: #E3E3E3; --gap: 8px; --r: 5px; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); min-height: 100vh; }
+
+    /* ─── HEADER ─── */
+    header {
+      background: var(--red); color: #fff;
+      height: 52px; padding: 0 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 200;
+      box-shadow: 0 2px 16px rgba(0,0,0,.3);
+    }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo-tile {
+      width: 30px; height: 30px; background: #fff; border-radius: 6px;
+      display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+      gap: 3px; padding: 5px;
+    }
+    .logo-tile b { display: block; border-radius: 1px; }
+    .logo-tile b:nth-child(1) { background: var(--red); }
+    .logo-tile b:nth-child(2) { background: #1565C0; }
+    .logo-tile b:nth-child(3) { background: #FF6F00; }
+    .logo-tile b:nth-child(4) { background: #2E7D32; }
+    .logo-text { font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 900; letter-spacing: -0.3px; }
+    .logo-sub { font-size: 10px; font-weight: 600; opacity: .6; text-transform: uppercase; letter-spacing: 2px; margin-left: 2px; align-self: flex-end; padding-bottom: 1px; }
+
+    .hdr-right { display: flex; align-items: center; gap: 10px; }
+    #lastUpdated { font-size: 11px; font-weight: 300; opacity: .7; }
+    .icon-btn {
+      width: 34px; height: 34px; background: rgba(255,255,255,.18);
+      border: none; color: #fff; border-radius: 50%; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: background .15s;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,.32); }
+    .icon-btn.spin svg { animation: rotateSpin .7s linear infinite; }
+    @keyframes rotateSpin { to { transform: rotate(360deg); } }
+
+    /* ─── MAIN ─── */
+    main { max-width: 1380px; margin: 0 auto; padding: 14px 14px 36px; }
+    .datebar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; }
+    .date-label { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.8px; color: #999; }
+    .badge { background: var(--red); color: #fff; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; padding: 3px 9px; border-radius: 3px; }
+
+    #infoBanner {
+      border-radius: 6px; padding: 11px 15px; margin-bottom: 12px;
+      font-size: 13px; font-weight: 500; line-height: 1.5; display: none;
+    }
+
+    /* ─── GRID ─── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(5, 194px);
+      gap: var(--gap);
+    }
+    .card:nth-child(1)  { grid-area: 1 / 1 / 3 / 5; }
+    .card:nth-child(2)  { grid-area: 1 / 5 / 2 / 7; }
+    .card:nth-child(3)  { grid-area: 2 / 5 / 3 / 7; }
+    .card:nth-child(4)  { grid-area: 3 / 1 / 4 / 3; }
+    .card:nth-child(5)  { grid-area: 3 / 3 / 4 / 5; }
+    .card:nth-child(6)  { grid-area: 3 / 5 / 4 / 7; }
+    .card:nth-child(7)  { grid-area: 4 / 1 / 5 / 4; }
+    .card:nth-child(8)  { grid-area: 4 / 4 / 5 / 7; }
+    .card:nth-child(9)  { grid-area: 5 / 1 / 6 / 3; }
+    .card:nth-child(10) { grid-area: 5 / 3 / 6 / 7; }
+
+    /* ─── CARDS ─── */
+    .card {
+      position: relative; border-radius: var(--r); overflow: hidden;
+      transition: transform .18s, box-shadow .18s;
+      animation: cardUp .42s ease both;
+      text-decoration: none; display: block;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 10px 34px rgba(0,0,0,.18); }
+    .card:nth-child(1)  { animation-delay:   0ms; }
+    .card:nth-child(2)  { animation-delay:  55ms; }
+    .card:nth-child(3)  { animation-delay: 110ms; }
+    .card:nth-child(4)  { animation-delay: 165ms; }
+    .card:nth-child(5)  { animation-delay: 220ms; }
+    .card:nth-child(6)  { animation-delay: 275ms; }
+    .card:nth-child(7)  { animation-delay: 330ms; }
+    .card:nth-child(8)  { animation-delay: 385ms; }
+    .card:nth-child(9)  { animation-delay: 440ms; }
+    .card:nth-child(10) { animation-delay: 495ms; }
+    @keyframes cardUp {
+      from { opacity: 0; transform: translateY(14px) scale(.985); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* ── Hero ── */
+    .card-hero { background: var(--cc, #880000); }
+    .card-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(155deg, rgba(0,0,0,.35) 0%, transparent 55%);
+    }
+    .hero-inner {
+      position: absolute; inset: 0; padding: 22px 26px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      background: linear-gradient(to top, rgba(0,0,0,.82) 0%, rgba(0,0,0,.12) 52%, transparent 100%);
+    }
+    .hero-emoji { position: absolute; top: 12px; right: 16px; font-size: 90px; line-height: 1; opacity: .10; pointer-events: none; }
+
+    /* ── Regular ── */
+    .card-reg { background: #fff; display: flex; flex-direction: column; }
+    .cat-strip { height: 4px; background: var(--cc, #880000); flex-shrink: 0; }
+    .card-body { padding: 11px 14px 12px; flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+    /* ── Shared text ── */
+    .cat-lbl { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.7px; color: var(--cc, #880000); margin-bottom: 7px; flex-shrink: 0; }
+    .card-hero .cat-lbl { color: rgba(255,255,255,.65); }
+    .headline { font-family: 'Playfair Display', serif; font-weight: 700; line-height: 1.22; flex: 1; }
+    .card-hero .headline { color: #fff; font-size: clamp(16px, 1.75vw, 25px); font-weight: 900; margin-bottom: 10px; }
+    .card-reg  .headline { color: #111; font-size: clamp(12px, .95vw, 15px); }
+    .summary { font-size: 11.5px; line-height: 1.47; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; flex-shrink: 0; }
+    .card-hero .summary { color: rgba(255,255,255,.68); -webkit-line-clamp: 3; font-weight: 300; font-size: 12.5px; }
+    .card-reg  .summary { color: #777; -webkit-line-clamp: 2; margin-top: 6px; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 9px; flex-shrink: 0; }
+    .source { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .9px; }
+    .card-hero .source { color: rgba(255,255,255,.42); }
+    .card-reg  .source { color: #bbb; }
+    .rtime { font-size: 10px; }
+    .card-hero .rtime { color: rgba(255,255,255,.32); }
+    .card-reg  .rtime { color: #ccc; }
+
+    /* ─── SKELETON ─── */
+    .skel { background: #fff; border-radius: var(--r); overflow: hidden; }
+    .skel-body { padding: 16px; height: 100%; display: flex; flex-direction: column; gap: 9px; }
+    .skel-bar {
+      border-radius: 3px;
+      background: linear-gradient(90deg, #f0f0f0 25%, #e4e4e4 50%, #f0f0f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.35s ease infinite;
+    }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: repeat(2,1fr); grid-template-rows: auto; }
+      .card:nth-child(n) { grid-area: auto !important; }
+      .card:nth-child(1) { grid-column: span 2; min-height: 280px; }
+      .card-reg { min-height: 150px; }
+    }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+      .card:nth-child(n) { grid-column: span 1 !important; }
+      .card:nth-child(1) { min-height: 240px; }
+      #lastUpdated { display: none; }
+      .logo-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-tile"><b></b><b></b><b></b><b></b></div>
+    <span class="logo-text">FlipBrief</span>
+    <span class="logo-sub">India</span>
+  </div>
+  <div class="hdr-right">
+    <span id="lastUpdated">Loading…</span>
+    <button class="icon-btn" id="refreshBtn" onclick="doRefresh()" title="Refresh news">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+        <path d="M21 3v5h-5"/>
+        <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+        <path d="M8 16H3v5"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="datebar">
+    <span class="date-label" id="dateLabel"></span>
+    <span class="badge">Live Edition</span>
+  </div>
+  <div id="infoBanner"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<script>
+/* ═══════════════════════════════════════════
+   CATEGORY CONFIG
+═══════════════════════════════════════════ */
+const CAT_COLORS = {
+  'India':         '#B71C1C',
+  'Politics':      '#1A237E',
+  'Business':      '#1B5E20',
+  'Technology':    '#0D47A1',
+  'Science':       '#4A148C',
+  'Sports':        '#E65100',
+  'Entertainment': '#880E4F',
+  'Health':        '#00695C',
+  'World':         '#37474F',
+  'Opinion':       '#4E342E',
+};
+const CAT_EMOJIS = {
+  'India':         '🇮🇳',
+  'Politics':      '🏛️',
+  'Business':      '📈',
+  'Technology':    '💻',
+  'Science':       '🔬',
+  'Sports':        '🏏',
+  'Entertainment': '🎬',
+  'Health':        '🏥',
+  'World':         '🌍',
+  'Opinion':       '✍️',
+};
+const catColor = c => CAT_COLORS[c] || '#880000';
+const catEmoji = c => CAT_EMOJIS[c] || '📰';
+
+/* ═══════════════════════════════════════════
+   RSS SOURCES  — Indian newspapers
+═══════════════════════════════════════════ */
+const RSS_FEEDS = [
+  { url: 'https://timesofindia.indiatimes.com/rssfeedstopstories.cms',           src: 'Times of India',    cat: 'India'     },
+  { url: 'https://feeds.feedburner.com/ndtvnews-top-stories',                    src: 'NDTV',              cat: 'India'     },
+  { url: 'https://www.thehindu.com/news/national/feeder/default.rss',            src: 'The Hindu',         cat: 'India'     },
+  { url: 'https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml',      src: 'Hindustan Times',   cat: 'India'     },
+  { url: 'https://www.indiatoday.in/rss/home',                                   src: 'India Today',       cat: 'India'     },
+  { url: 'https://economictimes.indiatimes.com/rssfeedsdefault.cms',             src: 'Economic Times',    cat: 'Business'  },
+  { url: 'https://www.business-standard.com/rss/home_page_top_stories.rss',     src: 'Business Standard', cat: 'Business'  },
+  { url: 'https://www.livemint.com/rss/news',                                    src: 'Mint',              cat: 'Business'  },
+  { url: 'https://scroll.in/feed',                                               src: 'Scroll.in',         cat: null        },
+  { url: 'https://thewire.in/feed',                                              src: 'The Wire',          cat: null        },
+  { url: 'https://www.thehindu.com/sport/cricket/feeder/default.rss',           src: 'The Hindu Sports',  cat: 'Sports'    },
+  { url: 'https://timesofindia.indiatimes.com/rssfeeds/4719148.cms',            src: 'TOI Tech',          cat: 'Technology'},
+  { url: 'https://www.ndtv.com/entertainment/rss',                              src: 'NDTV Entertainment', cat: 'Entertainment'},
+  { url: 'https://www.thehindu.com/sci-tech/feeder/default.rss',               src: 'The Hindu Sci-Tech', cat: 'Science'   },
+];
+
+/* ═══════════════════════════════════════════
+   REDDIT FALLBACK — guaranteed CORS, no key
+═══════════════════════════════════════════ */
+const REDDIT_FEEDS = [
+  { sub: 'india',            src: 'r/india',            cat: 'India'     },
+  { sub: 'IndiaNews',        src: 'r/IndiaNews',        cat: 'India'     },
+  { sub: 'cricket',          src: 'r/cricket',          cat: 'Sports'    },
+  { sub: 'bollywood',        src: 'r/bollywood',        cat: 'Entertainment'},
+  { sub: 'IndiaInvestments', src: 'r/IndiaInvestments', cat: 'Business'  },
+  { sub: 'worldnews',        src: 'r/worldnews',        cat: 'World'     },
+];
+
+/* ═══════════════════════════════════════════
+   PROXY CHAIN — tries each in order
+═══════════════════════════════════════════ */
+const PROXIES = [
+  url => `https://corsproxy.io/?${encodeURIComponent(url)}`,
+  url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
+  url => `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`,
+];
+
+async function fetchViaProxy(url) {
+  for (const makeUrl of PROXIES) {
+    try {
+      const res = await fetch(makeUrl(url), { signal: AbortSignal.timeout(7000) });
+      if (!res.ok) continue;
+      const text = await res.text();
+      // allorigins /get wraps in JSON
+      if (text.trimStart().startsWith('{') && text.includes('"contents"')) {
+        try { return JSON.parse(text).contents || ''; } catch { return text; }
+      }
+      return text;
+    } catch { /* try next */ }
+  }
+  throw new Error('All proxies failed for ' + url);
+}
+
+/* ═══════════════════════════════════════════
+   CATEGORY DETECTION
+═══════════════════════════════════════════ */
+const KW = {
+  Politics:      ['election','government','minister','parliament','bjp','congress','modi','rahul','lok sabha','rajya','party','vote','aap','cm ','mp ','mla'],
+  Business:      ['stock','market','economy','economic','rupee','sensex','nifty','bank','rbi','gdp','trade','startup','billion','crore','ipo','invest','inflation','revenue'],
+  Technology:    ['ai ','artificial intelligence','software','tcs','infosys','wipro','startup','tech ','app ','data','cyber','digital','chip','isro','space','phone','5g'],
+  Science:       ['research','discover','scientist','study ','space','isro','covid','vaccine','gene','species','climate','asteroid','moon','nasa','drdo'],
+  Sports:        ['cricket','ipl','bcci','test match','odi','t20','dhoni','kohli','rohit','football','hockey','olympic','cwg','kabaddi','fifa','athlete','tournament','championship'],
+  Entertainment: ['bollywood','film','movie','actor','actress','ott','netflix','amazon prime','music','album','award','celebrity','karan johar','srk','salman','deepika','song'],
+  Health:        ['health','hospital','doctor','covid','disease','aiims','drug','treatment','patient','cancer','virus','diabetes','ayush','yoga'],
+  World:         ['us ','china','pakistan','russia','ukraine','un ','nato','sanctions','war','conflict','diplomat','imf','world bank','taliban','israel','iran'],
+  Opinion:       ['opinion','editorial','column','analysis','comment','view ','perspective'],
+};
+
+function detectCat(text) {
+  const t = text.toLowerCase();
+  let best = 'India', bestN = 0;
+  for (const [cat, words] of Object.entries(KW)) {
+    const n = words.reduce((a, w) => a + (t.includes(w) ? 1 : 0), 0);
+    if (n > bestN) { bestN = n; best = cat; }
+  }
+  return best;
+}
+
+/* ═══════════════════════════════════════════
+   PARSE RSS
+═══════════════════════════════════════════ */
+function stripHTML(html) {
+  const d = document.createElement('div');
+  d.innerHTML = html || '';
+  return (d.textContent || '').replace(/\s+/g, ' ').trim();
+}
+
+function trimTo(txt, max) {
+  const s = txt.replace(/\s+/g, ' ').trim();
+  if (s.length <= max) return s;
+  const cut = s.lastIndexOf(' ', max);
+  return s.slice(0, cut > 40 ? cut : max) + '…';
+}
+
+function readTime(t) { return Math.max(1, Math.round(t.split(/\s+/).length / 200)) + ' min read'; }
+function recencyScore(d) { return Math.max(0, 100 - (Date.now() - (d?.getTime() || 0)) / 3_600_000 * 1.8); }
+
+function parseRSS(xmlText, feedSrc, feedCat) {
+  let doc;
+  try { doc = new DOMParser().parseFromString(xmlText, 'text/xml'); } catch { return []; }
+  if (doc.querySelector('parsererror')) return [];
+
+  const nodes = [...doc.querySelectorAll('item'), ...doc.querySelectorAll('entry')];
+  return nodes.slice(0, 6).map(n => {
+    const title = stripHTML(n.querySelector('title')?.textContent || '');
+    if (title.length < 12) return null;
+
+    const descEl = n.querySelector('description') || n.querySelector('summary') || n.querySelector('content');
+    const summary = trimTo(stripHTML(descEl?.textContent || '') || title, 250);
+
+    const linkEl  = n.querySelector('link');
+    const link    = (linkEl?.textContent?.trim()) || (linkEl?.getAttribute('href')) || '#';
+
+    const dateStr = n.querySelector('pubDate')?.textContent ||
+                    n.querySelector('published')?.textContent ||
+                    n.querySelector('updated')?.textContent || '';
+    const date = dateStr ? new Date(dateStr) : new Date();
+
+    const cat = feedCat || detectCat(title + ' ' + summary);
+    return {
+      title, summary,
+      link: link.startsWith('http') ? link : '#',
+      date: isNaN(date) ? new Date() : date,
+      src: feedSrc, cat,
+      emoji: catEmoji(cat),
+      rtime: readTime(summary),
+      score: recencyScore(date),
+      fromReddit: false,
+    };
+  }).filter(Boolean);
+}
+
+/* ═══════════════════════════════════════════
+   FETCH REDDIT (direct, no proxy)
+═══════════════════════════════════════════ */
+async function fetchReddit({ sub, src, cat }) {
+  const res = await fetch(
+    `https://www.reddit.com/r/${sub}/hot.json?limit=6&raw_json=1`,
+    { signal: AbortSignal.timeout(8000) }
+  );
+  if (!res.ok) throw new Error(`Reddit ${sub} ${res.status}`);
+  const json = await res.json();
+  const posts = json?.data?.children || [];
+
+  return posts
+    .filter(p => p.data && !p.data.is_self && p.data.url && p.data.title?.length > 10)
+    .slice(0, 5)
+    .map(p => {
+      const d = p.data;
+      const title   = d.title;
+      const summary = trimTo(d.selftext || title, 250);
+      const date    = new Date(d.created_utc * 1000);
+      const detectedCat = cat || detectCat(title + ' ' + summary);
+      return {
+        title, summary,
+        link: d.url.startsWith('http') ? d.url : `https://reddit.com${d.permalink}`,
+        date, src,
+        cat: detectedCat,
+        emoji: catEmoji(detectedCat),
+        rtime: readTime(summary),
+        score: recencyScore(date) * 0.9,  // slight discount vs newspapers
+        fromReddit: true,
+      };
+    });
+}
+
+/* ═══════════════════════════════════════════
+   CURATION
+═══════════════════════════════════════════ */
+function titleSim(a, b) {
+  const stop = new Set(['the','a','an','in','on','at','to','for','of','and','or','is','are','was','were','has','have','with','by','india','indian']);
+  const words = s => new Set(s.toLowerCase().split(/\W+/).filter(w => w.length > 3 && !stop.has(w)));
+  const wA = words(a), wB = words(b);
+  if (!wA.size) return 0;
+  return [...wA].filter(w => wB.has(w)).length / Math.max(wA.size, wB.size);
+}
+
+function curate(all) {
+  // Prefer newspaper articles over Reddit when similar score
+  all.sort((a, b) => {
+    if (!a.fromReddit && b.fromReddit) return -1;
+    if (a.fromReddit && !b.fromReddit) return 1;
+    return b.score - a.score;
+  });
+
+  // Deduplicate
+  const unique = [];
+  for (const item of all) {
+    if (!unique.some(u => titleSim(u.title, item.title) > 0.5)) unique.push(item);
+  }
+
+  // Diverse — max 2 per category, India gets 3
+  const catCount = {};
+  const picked = [];
+  for (const item of unique) {
+    const max = item.cat === 'India' ? 3 : 2;
+    const c = catCount[item.cat] || 0;
+    if (c < max) { picked.push(item); catCount[item.cat] = c + 1; }
+    if (picked.length >= 10) break;
+  }
+
+  // Pad with anything remaining
+  for (const item of unique) {
+    if (picked.length >= 10) break;
+    if (!picked.includes(item)) picked.push(item);
+  }
+
+  return picked.slice(0, 10);
+}
+
+/* ═══════════════════════════════════════════
+   RENDER
+═══════════════════════════════════════════ */
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function heroCard(s) {
+  return `<a class="card card-hero" href="${esc(s.link)}" target="_blank" rel="noopener" style="--cc:${catColor(s.cat)}">
+    <div class="hero-emoji">${s.emoji}</div>
+    <div class="hero-inner">
+      <div class="cat-lbl">${esc(s.cat)}</div>
+      <div class="headline">${esc(s.title)}</div>
+      <div class="summary">${esc(s.summary)}</div>
+      <div class="card-foot">
+        <span class="source">${esc(s.src)}</span>
+        <span class="rtime">${esc(s.rtime)}</span>
+      </div>
+    </div>
+  </a>`;
+}
+
+function regCard(s) {
+  return `<a class="card card-reg" href="${esc(s.link)}" target="_blank" rel="noopener" style="--cc:${catColor(s.cat)}">
+    <div class="cat-strip"></div>
+    <div class="card-body">
+      <div class="cat-lbl">${esc(s.cat)}</div>
+      <div class="headline">${esc(s.title)}</div>
+      <div class="summary">${esc(s.summary)}</div>
+      <div class="card-foot">
+        <span class="source">${esc(s.src)}</span>
+        <span class="rtime">${esc(s.rtime)}</span>
+      </div>
+    </div>
+  </a>`;
+}
+
+function showSkeletons() {
+  const bar = (h, w, mt='') => `<div class="skel-bar" style="height:${h}px;width:${w}%;${mt?'margin-top:'+mt:''}"></div>`;
+  document.getElementById('grid').innerHTML = Array(10).fill(null).map((_,i) => `
+    <div class="skel"><div class="skel-body">
+      ${bar(8,38)} ${bar(i===0?24:17,91)} ${bar(i===0?24:17,i===0?76:66)}
+      ${i===0 ? bar(13,82)+bar(13,58) : ''} ${bar(10,32,'auto')}
+    </div></div>`).join('');
+}
+
+function showBanner(msg, type = 'info') {
+  const el = document.getElementById('infoBanner');
+  const styles = {
+    error: 'background:#fff5f5;border-left:4px solid #E12828;color:#b71c1c',
+    info:  'background:#eef4ff;border-left:4px solid #1565C0;color:#0D47A1',
+    warn:  'background:#fff8e1;border-left:4px solid #F9A825;color:#795548',
+  };
+  el.style.cssText = styles[type] || styles.info;
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+function hideBanner() { document.getElementById('infoBanner').style.display = 'none'; }
+
+/* ═══════════════════════════════════════════
+   MAIN FETCH
+═══════════════════════════════════════════ */
+async function doRefresh() {
+  const btn = document.getElementById('refreshBtn');
+  btn.classList.add('spin');
+  document.getElementById('lastUpdated').textContent = 'Fetching…';
+  hideBanner();
+  showSkeletons();
+
+  // Kick off all fetches in parallel
+  const rssTasks    = RSS_FEEDS.map(f =>
+    fetchViaProxy(f.url)
+      .then(xml => parseRSS(xml, f.src, f.cat))
+      .catch(() => [])           // silent per-feed failure
+  );
+  const redditTasks = REDDIT_FEEDS.map(f => fetchReddit(f).catch(() => []));
+
+  const [rssResults, redditResults] = await Promise.all([
+    Promise.all(rssTasks),
+    Promise.all(redditTasks),
+  ]);
+
+  const rssArticles    = rssResults.flat();
+  const redditArticles = redditResults.flat();
+  const all            = [...rssArticles, ...redditArticles];
+
+  if (all.length < 3) {
+    showBanner('⚠ Could not load articles. Please check your internet connection and try again.', 'error');
+    document.getElementById('grid').innerHTML = '';
+    document.getElementById('lastUpdated').textContent = 'Failed';
+    btn.classList.remove('spin');
+    return;
+  }
+
+  const stories = curate(all);
+  document.getElementById('grid').innerHTML =
+    stories.map((s, i) => i === 0 ? heroCard(s) : regCard(s)).join('');
+
+  document.getElementById('lastUpdated').textContent =
+    'Updated ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+  // Show source breakdown
+  const rssCount    = stories.filter(s => !s.fromReddit).length;
+  const redditCount = stories.filter(s => s.fromReddit).length;
+  if (rssArticles.length === 0) {
+    showBanner('ℹ Newspaper feeds unavailable — showing community news. Refresh to retry.', 'warn');
+  } else if (redditCount > 0 && rssCount < 8) {
+    showBanner(`ℹ ${rssCount} from Indian newspapers · ${redditCount} from community sources`, 'info');
+  }
+
+  btn.classList.remove('spin');
+}
+
+/* ═══════════════════════════════════════════
+   BOOT
+═══════════════════════════════════════════ */
+document.getElementById('dateLabel').textContent = new Date().toLocaleDateString('en-IN', {
+  weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+});
+doRefresh();
+</script>
+</body>
+</html>
