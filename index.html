@@ -4,1167 +4,919 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FlipBrief India</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600;1,700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
-
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-
-/* ═══ TOKENS ═══ */
 :root{
-  --red:#EB1C24;
-  --darkred:#B71217;
-  --bg:#F9F7F4;
-  --white:#FFFFFF;
-  --border:#D4D0CB;
-  --text:#1A1A1A;
-  --meta:#767676;
-  --light:#F2EFE9;
-  --reading-font:'Georgia',serif;
+  --sys:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --red:#CC0000;--dred:#990000;
+  --bg:#ECECEC;--card:#FFFFFF;--border:#DEDEDE;
+  --text:#1A1A1A;--sub:#666;--light:#F8F6F3;
+  --r:12px;--rsm:8px;--rpill:20px;
 }
+html{font-size:15px}
+body{font-family:var(--sys);background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
 
-/* ═══ FONTS ═══ */
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px}
+/* ── TOP STRIP ── */
+.top-strip{background:var(--red);color:#fff;font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;padding:5px 20px;display:flex;align-items:center;justify-content:space-between}
 
-/* ═══════════════════════════════════════
-   TOP BAR
-═══════════════════════════════════════ */
-.top-strip{
-  background:var(--red);
-  color:#fff;
-  font-size:10.5px;
-  font-weight:600;
-  letter-spacing:1.4px;
-  text-transform:uppercase;
-  padding:5px 20px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
-.top-strip span{opacity:.75}
-
-/* ═══════════════════════════════════════
-   HEADER
-═══════════════════════════════════════ */
-.site-header{
-  background:#fff;
-  border-bottom:3px solid var(--red);
-  padding:10px 20px 0;
-}
-.header-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding-bottom:10px;
-}
-.masthead{
-  font-family:'Playfair Display',serif;
-  font-size:clamp(22px,3.5vw,38px);
-  font-weight:900;
-  letter-spacing:-0.5px;
-  color:var(--red);
-  line-height:1;
-  cursor:default;
-  user-select:none;
-}
-.masthead span{color:var(--text)}
-
-.header-actions{display:flex;align-items:center;gap:10px}
-
-.hdr-btn{
-  background:none;border:1.5px solid var(--border);
-  color:var(--text);font-family:'DM Sans',sans-serif;
-  font-size:12px;font-weight:600;
-  padding:6px 13px;border-radius:3px;cursor:pointer;
-  transition:all .15s;white-space:nowrap;
-}
-.hdr-btn:hover{background:var(--red);border-color:var(--red);color:#fff}
-.hdr-btn.icon-only{padding:6px 8px}
-.hdr-btn.spinning svg{animation:spin .7s linear infinite}
+/* ── HEADER ── */
+.site-header{background:var(--card);border-bottom:3px solid var(--red);position:sticky;top:0;z-index:200;box-shadow:0 2px 12px rgba(0,0,0,.09)}
+.header-inner{max-width:1300px;margin:0 auto;padding:12px 20px 0;display:flex;flex-direction:column}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px}
+.masthead{font-family:var(--serif);font-size:clamp(24px,3.5vw,40px);font-weight:700;letter-spacing:-.5px;color:var(--red);line-height:1;user-select:none;cursor:default}
+.masthead em{color:var(--text);font-style:normal}
+.masthead sup{font-family:var(--sys);font-size:.28em;color:var(--sub);font-weight:400;vertical-align:super;letter-spacing:1px;text-transform:uppercase}
+.hdr-right{display:flex;align-items:center;gap:10px}
+#updatedAt{font-size:11px;color:var(--sub)}
+.btn{font-family:var(--sys);font-size:12px;font-weight:600;padding:7px 15px;border-radius:var(--rsm);border:1.5px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.primary:hover{background:var(--dred)}
+.btn .ico{display:inline-block}
+.btn.spin .ico{animation:spin .6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* ─── CATEGORY NAV ─── */
-.cat-nav{
-  display:flex;
-  gap:0;
-  overflow-x:auto;
-  scrollbar-width:none;
-  border-top:1px solid var(--border);
-  margin:0 -20px;
-  padding:0 20px;
-}
+/* ── TABS ── */
+.cat-nav{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px;border-top:1px solid var(--border);gap:2px}
 .cat-nav::-webkit-scrollbar{display:none}
-.cat-tab{
-  font-size:12px;font-weight:600;
-  text-transform:uppercase;letter-spacing:.9px;
-  color:var(--meta);
-  padding:10px 14px;
-  border-bottom:3px solid transparent;
-  cursor:pointer;white-space:nowrap;
-  transition:all .15s;
-  background:none;border-top:none;border-left:none;border-right:none;
-  font-family:'DM Sans',sans-serif;
-}
-.cat-tab:hover{color:var(--red)}
+.cat-tab{font-family:var(--sys);font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--sub);padding:10px 14px;white-space:nowrap;border:none;background:none;border-bottom:3px solid transparent;cursor:pointer;transition:all .15s;border-radius:var(--rsm) var(--rsm) 0 0}
+.cat-tab:hover{color:var(--red);background:#fef5f5}
 .cat-tab.active{color:var(--red);border-bottom-color:var(--red)}
 
-/* ═══════════════════════════════════════
-   MAIN GRID — TOI style
-═══════════════════════════════════════ */
-main{max-width:1300px;margin:0 auto;padding:20px 20px 40px}
+/* ── GRID ── */
+main{max-width:1300px;margin:0 auto;padding:18px 20px 60px}
+#banner{border-radius:var(--rsm);padding:11px 15px;margin-bottom:14px;font-size:13px;font-weight:500;line-height:1.5;display:none}
+.news-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 
-#infoBanner{
-  border-radius:4px;padding:10px 15px;margin-bottom:16px;
-  font-size:13px;font-weight:500;line-height:1.5;display:none;
-}
+/* ── CARD ── */
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:transform .18s,box-shadow .18s;display:flex;flex-direction:column;min-height:200px;box-shadow:0 1px 4px rgba(0,0,0,.07);border:1px solid var(--border)}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.13)}
+.card:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.card.hero{grid-column:span 2;grid-row:span 2;min-height:420px}
+.card-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;flex-shrink:0;background:#eee}
+.card.hero .card-img{aspect-ratio:16/9}
+.card:not(.hero) .card-img{aspect-ratio:16/7}
+.card-img-ph{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,var(--red) 0%,#660000 100%);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:48px;color:rgba(255,255,255,.18)}
+.card:not(.hero) .card-img-ph{aspect-ratio:16/7;font-size:36px}
+.card-body{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column;gap:8px}
+.hero .card-body{padding:18px 20px 20px}
+.card-cat{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.6px;color:var(--red)}
+.card-rule{width:30px;height:3px;background:var(--red);border-radius:2px}
+.card-hl{font-family:var(--serif);font-weight:700;line-height:1.25;color:var(--text);flex:1}
+.hero .card-hl{font-size:clamp(17px,1.8vw,24px)}
+.card:not(.hero) .card-hl{font-size:clamp(13px,1vw,15px)}
+.card-sum{font-size:13px;line-height:1.58;color:#444;font-family:var(--serif);display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.hero .card-sum{-webkit-line-clamp:4;font-size:14px}
+.card:not(.hero) .card-sum{-webkit-line-clamp:2}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.card-srcs{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--sub)}
+.card-time{font-size:10px;color:var(--sub)}
+.src-count{font-size:9px;font-weight:600;background:var(--bg);border:1px solid var(--border);padding:2px 8px;border-radius:var(--rpill);color:var(--sub)}
 
-/* TOI: dense multi-column grid */
-.news-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:0;
-  border:1px solid var(--border);
-  background:var(--border);
-  gap:1px;
-}
+/* ── SKELETON ── */
+.skel{background:var(--card);border-radius:var(--r);border:1px solid var(--border);overflow:hidden;display:flex;flex-direction:column;min-height:200px}
+.skel.hero{grid-column:span 2;grid-row:span 2;min-height:420px}
+.skel-img{width:100%;aspect-ratio:16/9;background:#eee;flex-shrink:0}
+.skel:not(.hero) .skel-img{aspect-ratio:16/7}
+.skel-body{padding:14px 16px;flex:1;display:flex;flex-direction:column;gap:9px}
+.skel-bar{border-radius:4px;background:linear-gradient(90deg,#f0f0f0 25%,#e5e5e5 50%,#f0f0f0 75%);background-size:200% 100%;animation:shimmer 1.4s ease infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 
-.news-card{
-  background:#fff;
-  padding:16px;
-  cursor:pointer;
-  transition:background .12s;
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}
-.news-card:hover{background:#FFF8F8}
+/* ── READER ── */
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;display:none}
+#overlay.open{display:flex;align-items:stretch;justify-content:center}
+#panel{background:var(--card);width:100%;max-width:900px;height:100%;display:flex;flex-direction:column;box-shadow:-6px 0 40px rgba(0,0,0,.2);margin:0 auto;position:relative}
+@media(min-width:920px){#panel{border-radius:0;margin:12px auto;height:calc(100% - 24px);border-radius:var(--r)}}
 
-/* Hero spans 2 columns × 2 rows */
-.news-card:nth-child(1){
-  grid-column:span 2;
-  grid-row:span 2;
-  border-right:2px solid var(--red);
-  padding:20px;
-}
+.reader-bar{background:var(--card);border-bottom:2px solid var(--red);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;border-radius:var(--r) var(--r) 0 0}
+.rbar-l{display:flex;align-items:center;gap:10px;min-width:0}
+.cat-badge{background:var(--red);color:#fff;font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:3px 10px;border-radius:var(--rpill);white-space:nowrap;flex-shrink:0}
+.nav-info{font-size:11px;color:var(--sub);white-space:nowrap}
+.r-close{background:none;border:none;cursor:pointer;color:var(--sub);padding:5px;border-radius:var(--rsm);display:flex;align-items:center;transition:all .12s}
+.r-close:hover{color:var(--red);background:#fef5f5}
 
-.card-cat{
-  font-size:9px;font-weight:700;
-  text-transform:uppercase;letter-spacing:1.5px;
-  color:var(--red);
-  flex-shrink:0;
-}
-.card-headline{
-  font-family:'Playfair Display',serif;
-  font-weight:700;
-  line-height:1.25;
-  color:var(--text);
-}
-.news-card:nth-child(1) .card-headline{font-size:clamp(18px,2vw,26px)}
-.news-card:not(:nth-child(1)) .card-headline{font-size:clamp(13px,1.1vw,16px)}
-
-.card-summary{
-  font-size:13px;line-height:1.55;color:#444;
-  font-family:'Georgia',serif;
-  flex:1;
-}
-.news-card:not(:nth-child(1)) .card-summary{
-  display:-webkit-box;-webkit-box-orient:vertical;
-  -webkit-line-clamp:3;overflow:hidden;
-}
-
-.card-meta{
-  display:flex;align-items:center;justify-content:space-between;
-  flex-shrink:0;margin-top:4px;
-}
-.card-source{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--meta)}
-.card-time{font-size:10px;color:var(--meta)}
-.card-divider{
-  width:36px;height:3px;
-  background:var(--red);
-  margin:2px 0;
-  flex-shrink:0;
-}
-
-/* ═══════════════════════════════════════
-   ARTICLE READER OVERLAY
-═══════════════════════════════════════ */
-#readerOverlay{
-  position:fixed;inset:0;
-  background:rgba(0,0,0,.55);
-  z-index:500;
-  display:none;
-  align-items:stretch;
-  justify-content:center;
-}
-#readerOverlay.open{display:flex}
-
-#readerPanel{
-  background:#fff;
-  width:100%;
-  max-width:860px;
-  height:100%;
-  display:flex;
-  flex-direction:column;
-  box-shadow:-4px 0 40px rgba(0,0,0,.2);
-  position:relative;
-  margin:0 auto;
-}
-
-/* ─── Reader top bar ─── */
-.reader-bar{
-  background:#fff;
-  border-bottom:2px solid var(--red);
-  padding:12px 18px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-shrink:0;
-  gap:12px;
-}
-.reader-bar-left{display:flex;align-items:center;gap:10px}
-.reader-cat-badge{
-  background:var(--red);color:#fff;
-  font-size:9px;font-weight:700;letter-spacing:1.2px;
-  text-transform:uppercase;padding:3px 9px;border-radius:2px;
-}
-.reader-nav-label{font-size:11px;color:var(--meta);white-space:nowrap}
-
-.reader-close{
-  background:none;border:none;cursor:pointer;
-  color:var(--meta);padding:4px;border-radius:3px;
-  display:flex;align-items:center;
-  transition:color .15s;
-}
-.reader-close:hover{color:var(--red)}
-
-/* ─── Horizontal slide viewport ─── */
-#slideViewport{
-  flex:1;
-  overflow:hidden;
-  position:relative;
-}
-
-#slideTrack{
-  display:flex;
-  height:100%;
-  transition:transform .38s cubic-bezier(.4,0,.2,1);
-}
-
-.slide{
-  min-width:100%;
-  height:100%;
-  overflow-y:auto;
-  scroll-behavior:smooth;
-  padding:30px 40px 60px;
-}
+#vp{flex:1;overflow:hidden;position:relative}
+#track{display:flex;height:100%;transition:transform .36s cubic-bezier(.4,0,.2,1);will-change:transform}
+.slide{min-width:100%;height:100%;overflow-y:auto;scroll-behavior:smooth;padding:0 0 64px}
 .slide::-webkit-scrollbar{width:5px}
 .slide::-webkit-scrollbar-track{background:#f0f0f0}
 .slide::-webkit-scrollbar-thumb{background:#ccc;border-radius:3px}
 
-/* ─── Article content ─── */
-.art-kicker{
-  font-size:11px;font-weight:700;text-transform:uppercase;
-  letter-spacing:1.5px;color:var(--red);
-  margin-bottom:10px;
-}
-.art-headline{
-  font-family:var(--reading-font);
-  font-size:clamp(22px,3vw,34px);
-  font-weight:700;line-height:1.2;
-  color:var(--text);margin-bottom:14px;
-}
-.art-sources{
-  display:flex;flex-wrap:wrap;gap:6px;
-  margin-bottom:16px;
-}
-.art-source-chip{
-  font-size:10px;font-weight:700;
-  text-transform:uppercase;letter-spacing:.7px;
-  border:1.5px solid var(--border);
-  padding:3px 9px;border-radius:20px;color:var(--meta);
-}
-.art-dateline{
-  font-size:12px;color:var(--meta);
-  margin-bottom:20px;
-  display:flex;align-items:center;gap:8px;
-}
+/* article content */
+.art-hero-img{width:100%;max-height:300px;object-fit:cover;display:block}
+.art-hero-ph{width:100%;height:160px;background:linear-gradient(135deg,var(--red) 0%,#660000 100%);display:flex;align-items:center;justify-content:center;font-size:60px;color:rgba(255,255,255,.12)}
+.art-body{padding:26px 36px 20px}
+.art-kicker{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--red);margin-bottom:9px}
+.art-headline{font-family:var(--serif);font-size:clamp(20px,2.6vw,30px);font-weight:700;line-height:1.22;color:var(--text);margin-bottom:14px}
+.srcs-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.src-chip{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;border:1.5px solid var(--border);padding:3px 10px;border-radius:var(--rpill);color:var(--sub)}
+.art-dateline{font-size:11.5px;color:var(--sub);margin-bottom:22px;display:flex;align-items:center;gap:8px}
 .art-dateline::after{content:'';flex:1;height:1px;background:var(--border)}
 
-/* ─── Sections ─── */
-.art-section{margin-bottom:28px}
-.art-section-title{
-  font-size:9px;font-weight:700;text-transform:uppercase;
-  letter-spacing:2px;color:var(--red);
-  border-left:3px solid var(--red);padding-left:9px;
-  margin-bottom:12px;
-}
-.art-summary{
-  font-family:var(--reading-font);
-  font-size:clamp(15px,1.2vw,17px);
-  line-height:1.72;color:#222;
-  font-weight:300;
-}
-.art-highlights{list-style:none;display:flex;flex-direction:column;gap:10px}
-.art-highlights li{
-  font-family:var(--reading-font);
-  font-size:14.5px;line-height:1.6;color:#333;
-  padding-left:18px;position:relative;
-}
-.art-highlights li::before{
-  content:'';position:absolute;left:0;top:10px;
-  width:7px;height:7px;border-radius:50%;
-  background:var(--red);
-}
+.art-sec{margin-bottom:26px}
+.sec-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--red);border-left:3px solid var(--red);padding-left:9px;margin-bottom:12px;border-radius:0 2px 2px 0}
+.art-para{font-family:var(--serif);font-size:clamp(14.5px,1.1vw,16px);line-height:1.74;color:#222}
+.art-para p+p{margin-top:.8em}
 
-/* Perspectives */
-.perspective-list{display:flex;flex-direction:column;gap:14px}
-.perspective-item{
-  border-left:3px solid var(--border);
-  padding:10px 15px;background:#FAFAFA;border-radius:0 4px 4px 0;
-}
-.perspective-who{
-  font-size:10px;font-weight:700;text-transform:uppercase;
-  letter-spacing:.8px;color:var(--meta);margin-bottom:5px;
-}
-.perspective-text{
-  font-family:var(--reading-font);
-  font-size:14px;line-height:1.6;color:#333;
-  font-style:italic;
-}
+.hl-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.hl-list li{font-family:var(--serif);font-size:14.5px;line-height:1.6;color:#333;padding-left:20px;position:relative}
+.hl-list li::before{content:'';position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.hl-src{font-size:10px;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.5px;margin-left:6px}
 
-/* Timeline */
-.timeline{display:flex;flex-direction:column;gap:0}
-.tl-item{display:flex;gap:16px;position:relative}
-.tl-item::before{
-  content:'';position:absolute;left:7px;top:22px;bottom:-2px;
-  width:1.5px;background:var(--border);
-}
+.quote-list{display:flex;flex-direction:column;gap:12px}
+.q-card{border-left:4px solid var(--red);padding:11px 16px;background:#FFF5F5;border-radius:0 var(--rsm) var(--rsm) 0}
+.q-text{font-family:var(--serif);font-size:14.5px;line-height:1.62;color:#333;font-style:italic}
+.q-attr{font-size:10px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.6px;margin-top:5px}
+
+.persp-list{display:flex;flex-direction:column;gap:11px}
+.persp-card{border-left:3px solid var(--border);padding:10px 14px;background:var(--light);border-radius:0 var(--rsm) var(--rsm) 0}
+.persp-who{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--sub);margin-bottom:5px}
+.persp-text{font-family:var(--serif);font-size:14px;line-height:1.62;color:#333}
+
+.tl-wrap{display:flex;flex-direction:column}
+.tl-item{display:flex;gap:14px;position:relative}
+.tl-item::before{content:'';position:absolute;left:7px;top:20px;bottom:0;width:1.5px;background:var(--border)}
 .tl-item:last-child::before{display:none}
-.tl-dot{
-  width:16px;height:16px;border-radius:50%;
-  background:var(--red);flex-shrink:0;
-  margin-top:4px;border:2px solid #fff;
-  box-shadow:0 0 0 1.5px var(--red);
-}
-.tl-body{padding-bottom:20px}
-.tl-date{font-size:10.5px;font-weight:700;color:var(--red);letter-spacing:.5px;margin-bottom:3px}
-.tl-text{
-  font-family:var(--reading-font);
-  font-size:14px;line-height:1.58;color:#333;
-}
+.tl-dot{width:16px;height:16px;border-radius:50%;background:var(--red);flex-shrink:0;margin-top:3px;border:2.5px solid #fff;box-shadow:0 0 0 1.5px var(--red)}
+.tl-body{padding-bottom:18px}
+.tl-date{font-size:10.5px;font-weight:700;color:var(--red);letter-spacing:.4px;margin-bottom:3px}
+.tl-text{font-family:var(--serif);font-size:14px;line-height:1.58;color:#333}
+.tl-src{font-size:9.5px;color:var(--sub);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
 
-/* Loading state inside slide */
-.art-loading{
-  display:flex;flex-direction:column;align-items:center;
-  justify-content:center;height:100%;gap:16px;color:var(--meta);
-  font-size:14px;
-}
-.art-loading .spinner{
-  width:32px;height:32px;border:3px solid var(--border);
-  border-top-color:var(--red);border-radius:50%;
-  animation:spin .7s linear infinite;
-}
+.coverage-grid{display:flex;flex-wrap:wrap;gap:8px}
+.cov-chip{background:var(--light);border:1px solid var(--border);border-radius:var(--rsm);padding:6px 12px;font-size:11.5px;font-weight:600;color:var(--text)}
+.cov-chip span{font-size:9.5px;color:var(--sub);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:1px}
 
-/* ─── Reader nav arrows ─── */
-.reader-arrow{
-  position:absolute;top:50%;transform:translateY(-50%);
-  width:44px;height:44px;border-radius:50%;
-  background:rgba(255,255,255,.95);border:1.5px solid var(--border);
-  box-shadow:0 2px 12px rgba(0,0,0,.15);
-  cursor:pointer;display:flex;align-items:center;justify-content:center;
-  z-index:10;transition:all .15s;color:var(--text);
-}
-.reader-arrow:hover{background:var(--red);border-color:var(--red);color:#fff}
-.reader-arrow:disabled{opacity:.3;cursor:default;pointer-events:none}
-#arrowLeft{left:-22px}
-#arrowRight{right:-22px}
+.art-credit{margin-top:24px;padding-top:14px;border-top:1px solid var(--border);font-size:11px;color:var(--sub);line-height:1.6}
 
-/* ─── Reader bottom progress ─── */
-.reader-footer{
-  flex-shrink:0;
-  background:#fff;
-  border-top:1px solid var(--border);
-  padding:10px 18px;
-  display:flex;
-  align-items:center;
-  gap:14px;
-}
-.progress-bar{flex:1;height:3px;background:var(--border);border-radius:2px;overflow:hidden}
-.progress-fill{height:100%;background:var(--red);border-radius:2px;transition:width .38s}
-.progress-text{font-size:11px;color:var(--meta);white-space:nowrap}
+.art-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:14px;color:var(--sub);font-size:13px}
+.spinner{width:30px;height:30px;border:3px solid var(--border);border-top-color:var(--red);border-radius:50%;animation:spin .7s linear infinite}
 
-/* ═══════════════════════════════════════
-   SETTINGS PANEL
-═══════════════════════════════════════ */
-#settingsOverlay{
-  position:fixed;inset:0;background:rgba(0,0,0,.4);
-  z-index:600;display:none;
-}
-#settingsOverlay.open{display:block}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.95);border:1.5px solid var(--border);box-shadow:0 2px 10px rgba(0,0,0,.13);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10;transition:all .15s;color:var(--text)}
+.arr:hover{background:var(--red);border-color:var(--red);color:#fff}
+.arr:disabled{opacity:.25;cursor:default;pointer-events:none}
+#arrL{left:-21px}
+#arrR{right:-21px}
 
-#settingsPanel{
-  position:fixed;right:0;top:0;bottom:0;
-  width:320px;background:#fff;
-  border-left:3px solid var(--red);
-  box-shadow:-6px 0 30px rgba(0,0,0,.15);
-  z-index:601;display:flex;flex-direction:column;
-  transform:translateX(100%);
-  transition:transform .28s cubic-bezier(.4,0,.2,1);
-}
-#settingsPanel.open{transform:translateX(0)}
+.reader-footer{flex-shrink:0;background:var(--card);border-top:1px solid var(--border);padding:10px 18px;display:flex;align-items:center;gap:10px;border-radius:0 0 var(--r) var(--r)}
+.prog-bar{flex:1;height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:var(--red);border-radius:2px;transition:width .36s}
+.prog-txt{font-size:11px;color:var(--sub);white-space:nowrap}
+.foot-btn{font-family:var(--sys);font-size:11px;font-weight:600;background:none;border:1.5px solid var(--border);color:var(--text);padding:5px 11px;border-radius:var(--rsm);cursor:pointer;transition:all .15s}
+.foot-btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.foot-btn:disabled{opacity:.28;cursor:default;pointer-events:none}
 
-.settings-head{
-  background:var(--red);color:#fff;
-  padding:16px 18px;
-  display:flex;align-items:center;justify-content:space-between;
-}
-.settings-head h2{font-family:'Playfair Display',serif;font-size:18px;font-weight:700}
-.settings-close{
-  background:none;border:none;color:#fff;cursor:pointer;
-  opacity:.8;display:flex;align-items:center;
-}
-.settings-close:hover{opacity:1}
+.empty{grid-column:1/-1;background:var(--card);border-radius:var(--r);border:1px solid var(--border);padding:60px 30px;text-align:center}
+.empty h3{font-family:var(--serif);font-size:22px;margin-bottom:10px}
+.empty p{font-size:14px;color:var(--sub);line-height:1.6;max-width:420px;margin:0 auto 20px}
 
-.settings-body{padding:24px 18px;flex:1;overflow-y:auto}
-.settings-group{margin-bottom:28px}
-.settings-label{
-  font-size:10px;font-weight:700;text-transform:uppercase;
-  letter-spacing:1.6px;color:var(--meta);margin-bottom:12px;
-}
-.font-options{display:flex;flex-direction:column;gap:8px}
-.font-opt{
-  padding:12px 14px;border:1.5px solid var(--border);border-radius:4px;
-  cursor:pointer;transition:all .15s;background:#fff;
-  display:flex;flex-direction:column;gap:3px;
-  text-align:left;width:100%;
-}
-.font-opt:hover{border-color:var(--red)}
-.font-opt.active{border-color:var(--red);background:#FFF5F5}
-.font-opt-name{font-size:11px;font-weight:600;color:var(--meta);text-transform:uppercase;letter-spacing:.7px}
-.font-opt-preview{font-size:17px;line-height:1.3;color:var(--text)}
-
-/* ═══════════════════════════════════════
-   SKELETON
-═══════════════════════════════════════ */
-.skel-card{background:#fff;padding:16px;display:flex;flex-direction:column;gap:10px}
-.skel-bar{
-  border-radius:3px;
-  background:linear-gradient(90deg,#f0f0f0 25%,#e6e6e6 50%,#f0f0f0 75%);
-  background-size:200% 100%;
-  animation:shimmer 1.4s ease infinite;
-}
-@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-
-/* ═══════════════════════════════════════
-   RESPONSIVE
-═══════════════════════════════════════ */
-@media(max-width:900px){
+@media(max-width:960px){
   .news-grid{grid-template-columns:repeat(2,1fr)}
-  .news-card:nth-child(1){grid-column:span 2;grid-row:span 1}
-  .slide{padding:20px 22px 50px}
-  #arrowLeft{left:-14px}
-  #arrowRight{right:-14px}
+  .card.hero{grid-column:span 2;grid-row:span 1;min-height:280px}
+  .skel.hero{grid-column:span 2;grid-row:span 1}
+  .art-body{padding:20px 22px 16px}
+  #arrL{left:-12px}#arrR{right:-12px}
 }
 @media(max-width:600px){
-  .news-grid{grid-template-columns:1fr}
-  .news-card:nth-child(1){grid-column:span 1}
-  #readerPanel{max-width:100%}
-  .slide{padding:16px 16px 50px}
-  .reader-arrow{display:none}
-  .art-headline{font-size:22px}
-  #settingsPanel{width:100%}
+  .news-grid{grid-template-columns:1fr;gap:9px}
+  .card.hero{grid-column:span 1}
+  .skel.hero{grid-column:span 1}
+  .art-body{padding:16px 16px 14px}
+  .arr{display:none}
+  .art-headline{font-size:20px}
+  .top-strip span:first-child{display:none}
+  #panel{border-radius:var(--r) var(--r) 0 0}
 }
 </style>
 </head>
 <body>
 
-<!-- ═══ TOP STRIP ═══ -->
 <div class="top-strip">
-  <span id="todayDate">—</span>
-  <span>India's Live News Briefing</span>
+  <span id="topDate">—</span>
+  <span>Multi-source · India Live</span>
 </div>
 
-<!-- ═══ HEADER ═══ -->
 <div class="site-header">
-  <div class="header-top">
-    <div class="masthead">Flip<span>Brief</span></div>
-    <div class="header-actions">
-      <button class="hdr-btn" onclick="openSettings()">⚙ Settings</button>
-      <button class="hdr-btn icon-only" id="refreshBtn" onclick="doRefresh()" title="Refresh">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
-          <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>
-        </svg>
-      </button>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="masthead">Flip<em>Brief</em><sup>India</sup></div>
+      <div class="hdr-right">
+        <span id="updatedAt"></span>
+        <button class="btn spin" id="refreshBtn" onclick="loadAll()">
+          <span class="ico">↻</span> Refresh
+        </button>
+      </div>
     </div>
+    <nav class="cat-nav" id="catNav"></nav>
   </div>
-  <nav class="cat-nav" id="catNav">
-    <button class="cat-tab active" data-cat="All">All News</button>
-    <button class="cat-tab" data-cat="India">India</button>
-    <button class="cat-tab" data-cat="Politics">Politics</button>
-    <button class="cat-tab" data-cat="Business">Business</button>
-    <button class="cat-tab" data-cat="Technology">Technology</button>
-    <button class="cat-tab" data-cat="Sports">Sports</button>
-    <button class="cat-tab" data-cat="Entertainment">Entertainment</button>
-    <button class="cat-tab" data-cat="Health">Health</button>
-    <button class="cat-tab" data-cat="Science">Science</button>
-    <button class="cat-tab" data-cat="World">World</button>
-  </nav>
 </div>
 
-<!-- ═══ MAIN ═══ -->
 <main>
-  <div id="infoBanner"></div>
-  <div class="news-grid" id="newsGrid"></div>
+  <div id="banner"></div>
+  <div class="news-grid" id="grid"></div>
 </main>
 
-<!-- ═══ ARTICLE READER ═══ -->
-<div id="readerOverlay" onclick="closeReaderIfBg(event)">
-  <div id="readerPanel">
+<div id="overlay" onclick="bgClose(event)">
+  <div id="panel">
     <div class="reader-bar">
-      <div class="reader-bar-left">
-        <span class="reader-cat-badge" id="readerCatBadge">India</span>
-        <span class="reader-nav-label" id="readerNavLabel">1 of 10</span>
+      <div class="rbar-l">
+        <span class="cat-badge" id="rBadge">India</span>
+        <span class="nav-info" id="rInfo">1 of 10</span>
       </div>
-      <button class="reader-close" onclick="closeReader()" title="Close">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-        </svg>
+      <button class="r-close" onclick="closeReader()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
-
-    <div id="slideViewport" style="position:relative">
-      <button class="reader-arrow" id="arrowLeft" onclick="navSlide(-1)">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="15 18 9 12 15 6"/>
-        </svg>
+    <div id="vp" style="position:relative">
+      <button class="arr" id="arrL" onclick="nav(-1)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
       </button>
-      <div id="slideTrack"></div>
-      <button class="reader-arrow" id="arrowRight" onclick="navSlide(1)">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="9 18 15 12 9 6"/>
-        </svg>
+      <div id="track"></div>
+      <button class="arr" id="arrR" onclick="nav(1)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </button>
     </div>
-
     <div class="reader-footer">
-      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-      <span class="progress-text" id="progressText">1 / 10</span>
-      <button class="hdr-btn" style="font-size:11px;padding:5px 11px" onclick="navSlide(-1)">← Prev</button>
-      <button class="hdr-btn" style="font-size:11px;padding:5px 11px" onclick="navSlide(1)">Next →</button>
-    </div>
-  </div>
-</div>
-
-<!-- ═══ SETTINGS ═══ -->
-<div id="settingsOverlay" onclick="closeSettings()">
-</div>
-<div id="settingsPanel">
-  <div class="settings-head">
-    <h2>Reading Settings</h2>
-    <button class="settings-close" onclick="closeSettings()">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-      </svg>
-    </button>
-  </div>
-  <div class="settings-body">
-    <div class="settings-group">
-      <div class="settings-label">Reading Font</div>
-      <div class="font-options" id="fontOptions"></div>
+      <div class="prog-bar"><div class="prog-fill" id="pFill"></div></div>
+      <span class="prog-txt" id="pTxt">1 / 10</span>
+      <button class="foot-btn" id="fL" onclick="nav(-1)">← Prev</button>
+      <button class="foot-btn" id="fR" onclick="nav(1)">Next →</button>
     </div>
   </div>
 </div>
 
 <script>
-/* ═══════════════════════════════════════════
-   FONT CONFIG
-═══════════════════════════════════════════ */
-const FONTS = [
-  { id:'georgia',    name:'Georgia',          css:"'Georgia',serif",          preview:'News from across India' },
-  { id:'playfair',  name:'Playfair Display',  css:"'Playfair Display',serif", preview:'News from across India' },
-  { id:'merriweather',name:'Merriweather',    css:"'Merriweather',serif",     preview:'News from across India' },
-  { id:'lora',      name:'Lora',              css:"'Lora',serif",             preview:'News from across India' },
-  { id:'sourceserif',name:'Source Serif 4',   css:"'Source Serif 4',serif",   preview:'News from across India' },
-  { id:'ibmplex',   name:'IBM Plex Serif',    css:"'IBM Plex Serif',serif",   preview:'News from across India' },
-];
-let currentFont = localStorage.getItem('fb_font') || 'georgia';
-
-function buildFontOptions(){
-  const container = document.getElementById('fontOptions');
-  container.innerHTML = FONTS.map(f=>`
-    <button class="font-opt${f.id===currentFont?' active':''}"
-      onclick="setFont('${f.id}')" style="font-family:${f.css}">
-      <span class="font-opt-name" style="font-family:'DM Sans',sans-serif">${f.name}</span>
-      <span class="font-opt-preview" style="font-family:${f.css}">${f.preview}</span>
-    </button>`).join('');
-}
-
-function setFont(id){
-  currentFont = id;
-  localStorage.setItem('fb_font', id);
-  const f = FONTS.find(x=>x.id===id);
-  if(f) document.documentElement.style.setProperty('--reading-font', f.css);
-  buildFontOptions();
-  // re-render open slide if any
-  if(readerOpen) renderCurrentSlide();
-}
+'use strict';
 
 /* ═══════════════════════════════════════════
-   CATEGORIES
+   RSS FEEDS — Indian outlets
 ═══════════════════════════════════════════ */
-const CAT_COLORS = {
-  India:'#B71C1C', Politics:'#1A237E', Business:'#1B5E20',
-  Technology:'#0D47A1', Science:'#4A148C', Sports:'#E65100',
-  Entertainment:'#880E4F', Health:'#004D40', World:'#37474F', Opinion:'#4E342E'
-};
-const CAT_EMOJIS = {
-  India:'🇮🇳', Politics:'🏛️', Business:'📈', Technology:'💻',
-  Science:'🔬', Sports:'🏏', Entertainment:'🎬', Health:'🏥',
-  World:'🌍', Opinion:'✍️'
-};
-const catColor = c => CAT_COLORS[c]||'#880000';
-const catEmoji = c => CAT_EMOJIS[c]||'📰';
+const FEEDS = [
+  {url:'https://timesofindia.indiatimes.com/rssfeedstopstories.cms',        src:'Times of India',     cat:'India',    priority:1},
+  {url:'https://feeds.feedburner.com/ndtvnews-top-stories',                  src:'NDTV',               cat:'India',    priority:1},
+  {url:'https://www.thehindu.com/news/national/feeder/default.rss',          src:'The Hindu',          cat:'India',    priority:1},
+  {url:'https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml',    src:'Hindustan Times',    cat:'India',    priority:1},
+  {url:'https://www.indiatoday.in/rss/home',                                 src:'India Today',        cat:'India',    priority:2},
+  {url:'https://economictimes.indiatimes.com/rssfeedsdefault.cms',           src:'Economic Times',     cat:'Business', priority:1},
+  {url:'https://www.business-standard.com/rss/home_page_top_stories.rss',   src:'Business Standard',  cat:'Business', priority:1},
+  {url:'https://www.livemint.com/rss/news',                                  src:'Mint',               cat:'Business', priority:2},
+  {url:'https://scroll.in/feed',                                             src:'Scroll.in',          cat:null,       priority:2},
+  {url:'https://thewire.in/feed',                                            src:'The Wire',           cat:null,       priority:2},
+  {url:'https://www.thehindu.com/sport/cricket/feeder/default.rss',         src:'The Hindu Sports',   cat:'Sports',   priority:1},
+  {url:'https://timesofindia.indiatimes.com/rssfeeds/4719148.cms',          src:'TOI Tech',           cat:'Technology',priority:1},
+  {url:'https://www.ndtv.com/entertainment/rss',                            src:'NDTV Entertainment', cat:'Entertainment',priority:1},
+  {url:'https://www.thehindu.com/sci-tech/feeder/default.rss',             src:'The Hindu Sci-Tech', cat:'Science',  priority:1},
+  {url:'https://www.thehindu.com/business/feeder/default.rss',             src:'The Hindu Business', cat:'Business', priority:2},
+  {url:'https://www.ndtv.com/india/rss',                                   src:'NDTV India',         cat:'India',    priority:1},
+];
 
 /* ═══════════════════════════════════════════
-   RSS SOURCES
+   PROXIES — tried in order, per feed
 ═══════════════════════════════════════════ */
-const RSS_FEEDS = [
-  {url:'https://timesofindia.indiatimes.com/rssfeedstopstories.cms',         src:'Times of India',     cat:'India'},
-  {url:'https://feeds.feedburner.com/ndtvnews-top-stories',                  src:'NDTV',               cat:'India'},
-  {url:'https://www.thehindu.com/news/national/feeder/default.rss',          src:'The Hindu',          cat:'India'},
-  {url:'https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml',    src:'Hindustan Times',    cat:'India'},
-  {url:'https://www.indiatoday.in/rss/home',                                 src:'India Today',        cat:'India'},
-  {url:'https://economictimes.indiatimes.com/rssfeedsdefault.cms',           src:'Economic Times',     cat:'Business'},
-  {url:'https://www.business-standard.com/rss/home_page_top_stories.rss',   src:'Business Standard',  cat:'Business'},
-  {url:'https://www.livemint.com/rss/news',                                  src:'Mint',               cat:'Business'},
-  {url:'https://scroll.in/feed',                                             src:'Scroll.in',          cat:null},
-  {url:'https://thewire.in/feed',                                            src:'The Wire',           cat:null},
-  {url:'https://www.thehindu.com/sport/cricket/feeder/default.rss',         src:'The Hindu Sports',   cat:'Sports'},
-  {url:'https://timesofindia.indiatimes.com/rssfeeds/4719148.cms',          src:'TOI Technology',     cat:'Technology'},
-  {url:'https://www.ndtv.com/entertainment/rss',                            src:'NDTV Entertainment', cat:'Entertainment'},
-  {url:'https://www.thehindu.com/sci-tech/feeder/default.rss',             src:'The Hindu Sci-Tech', cat:'Science'},
-  {url:'https://www.thehindu.com/business/feeder/default.rss',             src:'The Hindu Business', cat:'Business'},
-];
-
-const REDDIT_FEEDS = [
-  {sub:'india',            src:'r/india',            cat:'India'},
-  {sub:'IndiaNews',        src:'r/IndiaNews',        cat:'India'},
-  {sub:'cricket',          src:'r/cricket',          cat:'Sports'},
-  {sub:'bollywood',        src:'r/bollywood',        cat:'Entertainment'},
-  {sub:'IndiaInvestments', src:'r/IndiaInvestments', cat:'Business'},
-  {sub:'worldnews',        src:'r/worldnews',        cat:'World'},
-];
-
 const PROXIES = [
-  u=>`https://corsproxy.io/?${encodeURIComponent(u)}`,
-  u=>`https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
-  u=>`https://api.allorigins.win/get?url=${encodeURIComponent(u)}`,
+  u => `https://corsproxy.io/?${encodeURIComponent(u)}`,
+  u => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
+  u => `https://api.allorigins.win/get?url=${encodeURIComponent(u)}`,
 ];
 
-async function fetchProxy(url){
-  for(const make of PROXIES){
-    try{
-      const r = await fetch(make(url),{signal:AbortSignal.timeout(7000)});
-      if(!r.ok) continue;
+async function fetchViaProxy(url) {
+  for (const make of PROXIES) {
+    try {
+      const r = await fetch(make(url), { signal: AbortSignal.timeout(8000) });
+      if (!r.ok) continue;
       const t = await r.text();
-      if(t.trimStart().startsWith('{')&&t.includes('"contents"')){
-        try{return JSON.parse(t).contents||'';}catch{return t;}
+      // allorigins /get wraps in JSON
+      if (t.trimStart().startsWith('{') && t.includes('"contents"')) {
+        try { return JSON.parse(t).contents || ''; } catch { return t; }
       }
       return t;
-    }catch{/* try next */}
+    } catch { /* try next */ }
   }
-  throw new Error('All proxies failed');
+  throw new Error(`All proxies failed for ${url}`);
+}
+
+/* ═══════════════════════════════════════════
+   RSS PARSER
+═══════════════════════════════════════════ */
+function stripHTML(h) {
+  const d = document.createElement('div');
+  d.innerHTML = h || '';
+  return (d.textContent || '').replace(/\s+/g, ' ').trim();
+}
+
+function parseImage(n) {
+  // media:content / media:thumbnail
+  const mc = n.querySelector('content[url]') || n.querySelector('[url]');
+  if (mc?.getAttribute('url')?.match(/\.(jpg|jpeg|png|webp|gif)/i)) return mc.getAttribute('url');
+  // enclosure
+  const enc = n.querySelector('enclosure');
+  if (enc?.getAttribute('url')?.match(/\.(jpg|jpeg|png|webp)/i)) return enc.getAttribute('url');
+  // image inside description HTML
+  const descHTML = n.querySelector('encoded')?.textContent || n.querySelector('description')?.textContent || '';
+  const imgM = descHTML.match(/<img[^>]+src=["']([^"']+\.(?:jpg|jpeg|png|webp))[^"']*["']/i);
+  if (imgM) return imgM[1];
+  // og in description
+  const og = descHTML.match(/https?:\/\/[^\s"'<>]+\.(?:jpg|jpeg|png|webp)(?:\?[^\s"'<>]*)?/i);
+  if (og) return og[0];
+  return null;
+}
+
+function parseRSS(xmlText, feed) {
+  let doc;
+  try { doc = new DOMParser().parseFromString(xmlText, 'text/xml'); } catch { return []; }
+  if (doc.querySelector('parsererror')) return [];
+  const nodes = [...doc.querySelectorAll('item'), ...doc.querySelectorAll('entry')];
+  return nodes.slice(0, 10).map(n => {
+    const title = stripHTML(n.querySelector('title')?.textContent || '');
+    if (title.length < 12) return null;
+
+    // description: prefer content:encoded which has more text
+    const descEl =
+      n.querySelector('encoded') ||
+      n.querySelector('content') ||
+      n.querySelector('description') ||
+      n.querySelector('summary');
+    const descHTML = descEl?.textContent || '';
+    const descText = stripHTML(descHTML) || title;
+
+    const linkEl = n.querySelector('link');
+    const link = (linkEl?.textContent?.trim()) || (linkEl?.getAttribute('href')) || '#';
+
+    const dateStr =
+      n.querySelector('pubDate')?.textContent ||
+      n.querySelector('published')?.textContent ||
+      n.querySelector('updated')?.textContent || '';
+    const date = dateStr ? new Date(dateStr) : new Date();
+
+    return {
+      title,
+      text: descText,
+      image: parseImage(n),
+      link: link.startsWith('http') ? link : '#',
+      date: isNaN(date) ? new Date() : date,
+      src: feed.src,
+      baseCat: feed.cat,
+      priority: feed.priority,
+    };
+  }).filter(Boolean);
 }
 
 /* ═══════════════════════════════════════════
    CATEGORY DETECTION
 ═══════════════════════════════════════════ */
 const KW = {
-  Politics:     ['election','government','minister','parliament','bjp','congress','modi','rahul','lok sabha','rajya','party','vote','aap','mla','cm ','mp ','bill passed','legislation'],
-  Business:     ['stock','market','economy','economic','rupee','sensex','nifty','bank','rbi','gdp','trade','startup','billion','crore','ipo','invest','inflation','revenue','profit'],
-  Technology:   ['ai ','artificial intelligence','software','tcs','infosys','wipro','startup','tech ','app ','data','cyber','digital','chip','5g','smartphone','isro','satellite'],
-  Science:      ['research','discover','scientist','study ','space','isro','covid','vaccine','gene','species','climate','asteroid','moon','nasa','drdo','quantum'],
-  Sports:       ['cricket','ipl','bcci','test match','odi','t20','dhoni','kohli','rohit','football','hockey','olympic','cwg','kabaddi','fifa','athlete','tournament','championship','wpl'],
-  Entertainment:['bollywood','film','movie','actor','actress','ott','netflix','amazon prime','music','album','award','celebrity','srk','salman','deepika','alia','song','box office'],
-  Health:       ['health','hospital','doctor','covid','disease','aiims','drug','treatment','patient','cancer','virus','diabetes','ayush','yoga','surgery','outbreak'],
-  World:        ['us ','china','pakistan','russia','ukraine','un ','nato','sanctions','war','conflict','diplomat','imf','world bank','taliban','israel','iran','middle east'],
-  Opinion:      ['opinion','editorial','column','analysis','comment','view ','perspective','explains','why '],
+  Politics:      ['election','government','minister','parliament','bjp','congress','modi','rahul','lok sabha','rajya sabha','party','vote','aap','mla','cm ','mp ','bill passed','legislation','governor','president of india'],
+  Business:      ['stock','market','economy','economic','rupee','sensex','nifty','bank','rbi','gdp','trade','startup','billion','crore','ipo','invest','inflation','revenue','profit','merger','tariff'],
+  Technology:    ['ai ','artificial intelligence','software','tcs','infosys','wipro','tech ','app ','data breach','cyber','digital','chip','5g','smartphone','startup','isro','satellite','openai','robot'],
+  Science:       ['research','discover','scientist','study ','space','isro','covid','vaccine','gene','species','climate','asteroid','moon','nasa','drdo','quantum','telescope','particle'],
+  Sports:        ['cricket','ipl','bcci','test match','odi','t20','dhoni','kohli','rohit','football','hockey','olympic','cwg','kabaddi','athlete','tournament','championship','wpl','trophy'],
+  Entertainment: ['bollywood','film','movie','actor','actress','ott','netflix','amazon prime','music','album','award','celebrity','srk','salman','deepika','alia','ranveer','song','box office','director'],
+  Health:        ['health','hospital','doctor','covid','disease','aiims','drug','treatment','patient','cancer','virus','diabetes','ayush','yoga','surgery','outbreak','epidemic','medicine'],
+  World:         ['us ','china','pakistan','russia','ukraine','un ','nato','sanctions','war','conflict','diplomat','imf','world bank','taliban','israel','iran','middle east','france','uk ','europe'],
 };
-function detectCat(text){
-  const t=text.toLowerCase();
-  let best='India',bestN=0;
-  for(const [cat,words] of Object.entries(KW)){
-    const n=words.reduce((a,w)=>a+(t.includes(w)?1:0),0);
-    if(n>bestN){bestN=n;best=cat;}
+
+function detectCat(title, text) {
+  const t = (title + ' ' + text).toLowerCase();
+  let best = 'India', bestN = 0;
+  for (const [cat, words] of Object.entries(KW)) {
+    const n = words.reduce((a, w) => a + (t.includes(w) ? 1 : 0), 0);
+    if (n > bestN) { bestN = n; best = cat; }
   }
   return best;
 }
 
 /* ═══════════════════════════════════════════
-   PARSE RSS
+   CLUSTERING  — group same-topic articles across outlets
 ═══════════════════════════════════════════ */
-function stripHTML(html){
-  const d=document.createElement('div');
-  d.innerHTML=html||'';
-  return (d.textContent||'').replace(/\s+/g,' ').trim();
-}
-function readTime(t){return Math.max(1,Math.round(t.split(/\s+/).length/200))+' min read';}
-function recencyScore(d){return Math.max(0,100-(Date.now()-(d?.getTime()||0))/3600000*1.8);}
+const STOP = new Set([
+  'the','a','an','in','on','at','to','for','of','and','or','is','are','was','were',
+  'has','have','had','with','by','from','that','this','be','been','will','would',
+  'says','said','india','indian','new','over','after','before','its','as','it',
+  'about','into','he','she','they','we','not','his','her'
+]);
 
-function parseRSS(xmlText, feedSrc, feedCat){
-  let doc;
-  try{doc=new DOMParser().parseFromString(xmlText,'text/xml');}catch{return[];}
-  if(doc.querySelector('parsererror')) return[];
-  const nodes=[...doc.querySelectorAll('item'),...doc.querySelectorAll('entry')];
-  return nodes.slice(0,8).map(n=>{
-    const title=stripHTML(n.querySelector('title')?.textContent||'');
-    if(title.length<12) return null;
-    // try content:encoded first (has more text)
-    const fullEl = n.querySelector('encoded') ||
-                   n.querySelector('content\\:encoded') ||
-                   n.querySelector('content') ||
-                   n.querySelector('description') ||
-                   n.querySelector('summary');
-    const fullHTML = fullEl?.textContent || '';
-    const fullText = stripHTML(fullHTML) || title;
-    const linkEl=n.querySelector('link');
-    const link=(linkEl?.textContent?.trim())||(linkEl?.getAttribute('href'))||'#';
-    const dateStr=n.querySelector('pubDate')?.textContent||n.querySelector('published')?.textContent||n.querySelector('updated')?.textContent||'';
-    const date=dateStr?new Date(dateStr):new Date();
-    const cat=feedCat||detectCat(title+' '+fullText);
-    return{
-      title, fullText, link:link.startsWith('http')?link:'#',
-      date:isNaN(date)?new Date():date,
-      src:feedSrc, cat,
-      score:recencyScore(date), fromReddit:false,
-    };
-  }).filter(Boolean);
+function keyWords(s) {
+  return new Set(s.toLowerCase().split(/\W+/).filter(w => w.length > 3 && !STOP.has(w)));
 }
 
-async function fetchReddit({sub,src,cat}){
-  const r=await fetch(`https://www.reddit.com/r/${sub}/hot.json?limit=8&raw_json=1`,{signal:AbortSignal.timeout(8000)});
-  if(!r.ok) throw new Error(`Reddit ${sub} ${r.status}`);
-  const j=await r.json();
-  return(j?.data?.children||[])
-    .filter(p=>p.data&&p.data.title?.length>10)
-    .slice(0,5)
-    .map(p=>{
-      const d=p.data;
-      const title=d.title;
-      const fullText=d.selftext||title;
-      const date=new Date(d.created_utc*1000);
-      const detectedCat=cat||detectCat(title+' '+fullText);
-      return{
-        title,fullText,
-        link:`https://reddit.com${d.permalink}`,
-        date,src,cat:detectedCat,
-        score:recencyScore(date)*0.85,fromReddit:true,
-      };
-    });
+function titleSim(a, b) {
+  const wA = keyWords(a), wB = keyWords(b);
+  if (!wA.size) return 0;
+  return [...wA].filter(w => wB.has(w)).length / Math.max(wA.size, wB.size);
 }
 
-/* ═══════════════════════════════════════════
-   CURATION
-═══════════════════════════════════════════ */
-function titleSim(a,b){
-  const stop=new Set(['the','a','an','in','on','at','to','for','of','and','or','is','are','was','were','has','have','with','by','india','indian','new','says']);
-  const words=s=>new Set(s.toLowerCase().split(/\W+/).filter(w=>w.length>3&&!stop.has(w)));
-  const wA=words(a),wB=words(b);
-  if(!wA.size) return 0;
-  return[...wA].filter(w=>wB.has(w)).length/Math.max(wA.size,wB.size);
-}
-
-function curate(all,catFilter='All'){
-  let pool=all;
-  if(catFilter!=='All') pool=all.filter(x=>x.cat===catFilter);
-
-  pool.sort((a,b)=>{
-    if(!a.fromReddit&&b.fromReddit) return -1;
-    if(a.fromReddit&&!b.fromReddit) return 1;
-    return b.score-a.score;
+function cluster(articles) {
+  // Sort: newest first, then by source priority
+  articles.sort((a, b) => {
+    const dt = b.date - a.date;
+    return Math.abs(dt) > 3_600_000 ? dt : a.priority - b.priority;
   });
-  const unique=[];
-  for(const item of pool){
-    if(!unique.some(u=>titleSim(u.title,item.title)>0.5)) unique.push(item);
+
+  const clusters = [];
+  for (const art of articles) {
+    // Find best matching cluster (threshold 0.32)
+    let bestCluster = null, bestSim = 0.32;
+    for (const cl of clusters) {
+      const sim = Math.max(
+        titleSim(cl.pivot.title, art.title),
+        // also check against other articles in cluster
+        ...cl.articles.slice(0,3).map(a => titleSim(a.title, art.title))
+      );
+      if (sim > bestSim) { bestSim = sim; bestCluster = cl; }
+    }
+    if (bestCluster) {
+      // Don't add same source twice per cluster
+      if (!bestCluster.articles.some(a => a.src === art.src)) {
+        bestCluster.articles.push(art);
+      }
+    } else {
+      clusters.push({ pivot: art, articles: [art] });
+    }
   }
-  const catCount={};const picked=[];
-  for(const item of unique){
-    const max=item.cat==='India'?3:2;
-    const c=catCount[item.cat]||0;
-    if(c<max){picked.push(item);catCount[item.cat]=c+1;}
-    if(picked.length>=12) break;
-  }
-  for(const item of unique){
-    if(picked.length>=12) break;
-    if(!picked.includes(item)) picked.push(item);
-  }
-  return picked.slice(0,12);
+
+  // Sort clusters: most covered (multi-source) → most recent
+  clusters.sort((a, b) => {
+    const srcDiff = b.articles.length - a.articles.length;
+    if (srcDiff !== 0) return srcDiff;
+    return b.pivot.date - a.pivot.date;
+  });
+
+  return clusters;
 }
 
 /* ═══════════════════════════════════════════
-   CONTENT ANALYSIS  (no AI needed)
+   TEXT SYNTHESIS  — build Kagi-style sections from multiple articles
 ═══════════════════════════════════════════ */
-function extractSentences(text){
-  return(text.match(/[^.!?]+[.!?]+/g)||[text])
-    .map(s=>s.trim()).filter(s=>s.length>30);
+function sentences(text) {
+  return (text.match(/[^.!?]+[.!?]+/g) || [text.slice(0,400)])
+    .map(s => s.trim()).filter(s => s.length > 30 && s.length < 500);
 }
 
-function buildSummary(item){
-  const sents=extractSentences(item.fullText);
-  return sents.slice(0,3).join(' ');
+function senSim(a, b) {
+  const wA = keyWords(a), wB = keyWords(b);
+  if (!wA.size) return 0;
+  return [...wA].filter(w => wB.has(w)).length / Math.max(wA.size, wB.size);
 }
 
-function buildHighlights(item){
-  const sents=extractSentences(item.fullText);
-  // heuristic: sentences with numbers, names, or strong verbs = highlights
-  const scored=sents.map(s=>({
-    s,
-    score:(s.match(/\d/g)||[]).length*2+
-          (s.match(/\b(says?|said|announced|launched|confirmed|revealed|reported|urges?|warns?|calls?|demands?|slams?|raises?|claims?)\b/i)?3:0)+
-          (s.length>80&&s.length<250?2:0),
-  }));
-  scored.sort((a,b)=>b.score-a.score);
-  return scored.slice(0,5).map(x=>x.s);
+function infoScore(s) {
+  return (s.match(/\d/g) || []).length * 2
+    + (/\b(said|says|announced|launched|confirmed|revealed|reported|warned|urged|called|declared|signed|arrested|killed|released|won|lost|reached|agreed|passed|rejected|elected|appointed)\b/i.test(s) ? 3 : 0)
+    + (s.length > 60 && s.length < 300 ? 2 : 0)
+    + (/\b(crore|lakh|billion|million|percent|%|\$|₹|km|kg)\b/i.test(s) ? 2 : 0);
 }
 
-function buildPerspectives(item, allArticles){
-  // find articles on same topic from different sources
-  const related=allArticles.filter(a=>
-    a!==item && titleSim(a.title,item.title)>0.2 && a.src!==item.src
-  ).slice(0,4);
-
-  const perspectives=[];
-  // always include the original source
-  perspectives.push({who:item.src, text:extractSentences(item.fullText)[0]||item.title});
-  for(const r of related){
-    perspectives.push({who:r.src, text:extractSentences(r.fullText)[0]||r.title});
+// Pick N diverse sentences from pool, avoiding near-duplicates
+function pickSentences(pool, n = 6) {
+  const scored = pool.map(({s, src}) => ({ s, src, sc: infoScore(s) }));
+  scored.sort((a, b) => b.sc - a.sc);
+  const out = [];
+  for (const item of scored) {
+    if (!out.some(o => senSim(o.s, item.s) > 0.55)) {
+      out.push(item);
+    }
+    if (out.length >= n) break;
   }
-  return perspectives.slice(0,4);
+  return out;
 }
 
-const MONTH_RE=/\b(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|oct|nov|dec)\b/i;
-const YEAR_RE=/\b(20\d{2})\b/;
-const WHEN_RE=/\b(yesterday|last\s+\w+|this\s+\w+|earlier\s+\w*|on\s+\w+day|in\s+20\d{2}|months?\s+ago|weeks?\s+ago|days?\s+ago)\b/i;
+function synthesizeSummary(cluster) {
+  // Gather sentences from all articles
+  const pool = [];
+  for (const art of cluster.articles.slice(0, 6)) {
+    const sents = sentences(art.text);
+    sents.slice(0, 3).forEach(s => pool.push({ s, src: art.src }));
+  }
+  const top = pickSentences(pool, 4);
+  return top.map(t => t.s).join(' ');
+}
 
-function buildTimeline(item){
-  const sents=extractSentences(item.fullText);
-  const tl=[];
-  for(const s of sents){
-    const monthM=s.match(MONTH_RE);
-    const yearM=s.match(YEAR_RE);
-    const whenM=s.match(WHEN_RE);
-    if(monthM||yearM||whenM){
-      const label=yearM?yearM[0]:monthM?monthM[0]:whenM?whenM[0]:'Recently';
-      // avoid duplicates
-      if(!tl.some(t=>t.text===s)){
-        tl.push({label:label.charAt(0).toUpperCase()+label.slice(1), text:s});
+function synthesizeHighlights(cluster) {
+  const pool = [];
+  for (const art of cluster.articles.slice(0, 6)) {
+    const sents = sentences(art.text);
+    sents.slice(0, 6).forEach(s => pool.push({ s, src: art.src }));
+  }
+  // pick 6 best, diverse, from different sources when possible
+  const top = pickSentences(pool, 6);
+  // try to ensure source diversity
+  const seen = new Set();
+  const out = [];
+  for (const item of top) {
+    if (!seen.has(item.src) || out.length < 4) {
+      out.push(item);
+      seen.add(item.src);
+    }
+    if (out.length >= 6) break;
+  }
+  return out;
+}
+
+function synthesizeQuotes(cluster) {
+  const RX = /["""]([^"""]{20,250})["""]/g;
+  const results = [];
+  for (const art of cluster.articles) {
+    let m;
+    while ((m = RX.exec(art.text)) !== null) {
+      const before = art.text.slice(Math.max(0, m.index - 120), m.index);
+      const attr = (before.match(/([A-Z][a-z]+ [A-Z][a-z]+|[A-Z][a-z]{2,}),?\s*(?:said|says|told|added|stated|noted|warned|argued)\s*$/) || [])[1] || '';
+      if (!results.some(r => senSim(r.quote, m[1]) > 0.5)) {
+        results.push({ quote: m[1], attr, src: art.src });
+      }
+      if (results.length >= 4) break;
+    }
+    if (results.length >= 4) break;
+  }
+  return results.slice(0, 3);
+}
+
+// Perspectives: each article's most distinctive (high-info, low-overlap-with-others) sentence
+function synthesizePerspectives(cluster) {
+  if (cluster.articles.length < 2) return [];
+  const persp = [];
+  for (const art of cluster.articles.slice(0, 5)) {
+    const sents = sentences(art.text).slice(0, 5);
+    // pick sentence most different from other articles
+    let bestS = sents[0] || art.title, bestDiff = 0;
+    for (const s of sents) {
+      const maxSim = cluster.articles
+        .filter(a => a !== art)
+        .map(a => Math.max(...sentences(a.text).slice(0,5).map(o => senSim(s, o))))
+        .reduce((mx, v) => Math.max(mx, v), 0);
+      const diff = infoScore(s) - maxSim * 5;
+      if (diff > bestDiff) { bestDiff = diff; bestS = s; }
+    }
+    persp.push({ who: art.src, text: bestS });
+  }
+  return persp;
+}
+
+function synthesizeTimeline(cluster) {
+  const DATE_RX = /\b(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|oct|nov|dec|20\d\d|last\s+\w+|this\s+\w+|yesterday|earlier\s+\w*|\d+\s+(?:days?|weeks?|months?|years?)\s+ago|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/i;
+  const items = [];
+  for (const art of cluster.articles.slice(0, 5)) {
+    const sents = sentences(art.text);
+    for (const s of sents) {
+      if (DATE_RX.test(s)) {
+        const m = s.match(DATE_RX);
+        const label = m ? m[0].charAt(0).toUpperCase() + m[0].slice(1) : 'Recently';
+        if (!items.some(i => senSim(i.text, s) > 0.5)) {
+          items.push({ label, text: s, src: art.src, date: art.date });
+        }
+        if (items.length >= 6) break;
       }
     }
-    if(tl.length>=5) break;
+    if (items.length >= 6) break;
   }
-  return tl;
-}
-
-function formatDate(d){
-  try{return d.toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});}
-  catch{return '';}
+  // Sort by date proximity to article publish time (rough)
+  return items.slice(0, 5);
 }
 
 /* ═══════════════════════════════════════════
-   RENDER GRID
+   STATE
 ═══════════════════════════════════════════ */
-function esc(s){
-  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-function timeAgo(date){
-  const h=Math.floor((Date.now()-date.getTime())/3600000);
-  if(h<1) return'Just now';
-  if(h<24) return h+'h ago';
-  return Math.floor(h/24)+'d ago';
+let clusters = [];
+let view     = [];
+let cur      = 0;
+let isOpen   = false;
+let activeCat = 'All';
+
+/* ═══════════════════════════════════════════
+   HELPERS
+═══════════════════════════════════════════ */
+const esc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+function timeAgo(d) {
+  if (!d) return '';
+  const h = Math.floor((Date.now() - d.getTime()) / 3_600_000);
+  if (h < 1) return 'Just now';
+  if (h < 24) return `${h}h ago`;
+  const days = Math.floor(h / 24);
+  return days === 1 ? 'Yesterday' : `${days}d ago`;
 }
 
-function renderGrid(stories){
-  document.getElementById('newsGrid').innerHTML=stories.map((s,i)=>`
-    <div class="news-card" onclick="openReader(${i})" role="button" tabindex="0"
-      onkeydown="if(event.key==='Enter')openReader(${i})">
-      <div class="card-cat">${catEmoji(s.cat)} ${esc(s.cat)}</div>
-      <div class="card-divider"></div>
-      <div class="card-headline">${esc(s.title)}</div>
-      ${i===0?`<div class="card-summary">${esc(s.fullText.slice(0,320))}…</div>`:''}
-      <div class="card-meta">
-        <span class="card-source">${esc(s.src)}</span>
-        <span class="card-time">${timeAgo(s.date)}</span>
+function fmtDate(d) {
+  if (!d) return '';
+  try { return d.toLocaleDateString('en-IN', {weekday:'long',year:'numeric',month:'long',day:'numeric'}); }
+  catch { return ''; }
+}
+
+const CAT_EMOJI = {India:'🇮🇳',World:'🌍',Business:'📈',Technology:'💻',Sports:'🏏',Entertainment:'🎬',Science:'🔬',Politics:'🏛️',Health:'🏥'};
+const catEmoji  = c => CAT_EMOJI[c] || '📰';
+
+/* ═══════════════════════════════════════════
+   LOAD
+═══════════════════════════════════════════ */
+async function loadAll() {
+  const btn = document.getElementById('refreshBtn');
+  btn.classList.add('spin');
+  document.getElementById('updatedAt').textContent = '';
+  hideBanner(); showSkeletons();
+  clusters = []; view = [];
+
+  // Fetch all feeds in parallel
+  const results = await Promise.allSettled(
+    FEEDS.map(f => fetchViaProxy(f.url).then(xml => parseRSS(xml, f)).catch(() => []))
+  );
+
+  const allArticles = results.flatMap(r => r.status === 'fulfilled' ? r.value : []);
+  const loadedFeeds = results.filter(r => r.status === 'fulfilled' && r.value.length > 0).length;
+
+  if (allArticles.length < 5) {
+    showBanner('⚠ Could not load enough articles. The RSS proxy may be temporarily down. Please try again in a moment.', 'error');
+    document.getElementById('grid').innerHTML = `<div class="empty">
+      <h3>No stories loaded</h3>
+      <p>Could not reach Indian news RSS feeds. Try refreshing in a moment.</p>
+      <button class="btn primary" onclick="loadAll()">↻ Try Again</button>
+    </div>`;
+    btn.classList.remove('spin');
+    return;
+  }
+
+  // Assign categories
+  allArticles.forEach(art => {
+    art.cat = art.baseCat || detectCat(art.title, art.text);
+  });
+
+  // Cluster
+  clusters = cluster(allArticles);
+
+  buildTabs();
+  activeCat = 'All';
+  document.querySelector('.cat-tab')?.classList.add('active');
+  applyFilter();
+
+  const skipped = FEEDS.length - loadedFeeds;
+  if (skipped > 0 && loadedFeeds < 4) {
+    showBanner(`ℹ Loaded from ${loadedFeeds} sources (${skipped} unavailable). Showing ${clusters.length} story clusters.`, 'warn');
+  } else {
+    showBanner(`✓ ${allArticles.length} articles from ${loadedFeeds} Indian outlets · ${clusters.length} stories found`, 'info');
+  }
+
+  document.getElementById('updatedAt').textContent =
+    'Updated ' + new Date().toLocaleTimeString('en-IN', {hour:'2-digit',minute:'2-digit'});
+  btn.classList.remove('spin');
+}
+
+/* ═══════════════════════════════════════════
+   TABS + FILTER
+═══════════════════════════════════════════ */
+function buildTabs() {
+  const cats = ['All', ...new Set(clusters.map(cl => cl.pivot.cat))];
+  const nav = document.getElementById('catNav');
+  nav.innerHTML = cats.map(c =>
+    `<button class="cat-tab" data-cat="${esc(c)}">${esc(c === 'All' ? 'All News' : c)}</button>`
+  ).join('');
+  nav.onclick = e => {
+    const t = e.target.closest('.cat-tab');
+    if (!t) return;
+    activeCat = t.dataset.cat;
+    document.querySelectorAll('.cat-tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    applyFilter();
+  };
+  // Activate first tab
+  nav.querySelector('.cat-tab')?.classList.add('active');
+}
+
+function applyFilter() {
+  view = activeCat === 'All' ? [...clusters] : clusters.filter(cl => cl.pivot.cat === activeCat);
+  renderGrid();
+}
+
+/* ═══════════════════════════════════════════
+   GRID RENDER
+═══════════════════════════════════════════ */
+function renderGrid() {
+  const grid = document.getElementById('grid');
+  if (!view.length) {
+    grid.innerHTML = `<div class="empty"><h3>No stories</h3><p>Try another category or refresh.</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = view.map((cl, i) => {
+    const art   = cl.pivot;
+    const srcs  = [...new Set(cl.articles.map(a => a.src))];
+    const img   = cl.articles.map(a => a.image).find(Boolean);
+    const isHero = i === 0;
+    const summary = isHero ? synthesizeSummary(cl) : '';
+
+    const imgEl = img
+      ? `<img class="card-img" src="${esc(img)}" alt="" loading="lazy" onerror="this.style.display='none'">`
+      : `<div class="card-img-ph">${catEmoji(art.cat)}</div>`;
+
+    return `<div class="card${isHero?' hero':''}"
+        role="button" tabindex="0"
+        onclick="openReader(${i})"
+        onkeydown="if(event.key==='Enter')openReader(${i})">
+      ${imgEl}
+      <div class="card-body">
+        <div class="card-cat">${catEmoji(art.cat)} ${esc(art.cat)}</div>
+        <div class="card-rule"></div>
+        <div class="card-hl">${esc(art.title)}</div>
+        ${summary ? `<div class="card-sum">${esc(summary)}</div>` : ''}
+        <div class="card-foot">
+          <span class="card-srcs">${esc(srcs.slice(0,2).join(' · '))}${srcs.length>2?' +more':''}</span>
+          <span class="card-time">${timeAgo(art.date)}</span>
+        </div>
+        ${srcs.length > 1 ? `<div><span class="src-count">${srcs.length} outlets</span></div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function showSkeletons() {
+  const bar = (h,w,mt='') => `<div class="skel-bar" style="height:${h}px;width:${w}%;${mt?'margin-top:'+mt:''}"></div>`;
+  document.getElementById('grid').innerHTML = Array(8).fill(null).map((_,i) => `
+    <div class="skel${i===0?' hero':''}">
+      <div class="skel-img"></div>
+      <div class="skel-body">
+        ${bar(8,30)} ${bar(3,28)} ${bar(i===0?21:15,90)} ${bar(i===0?21:15,i===0?72:63)}
+        ${i===0 ? bar(13,82)+bar(13,60) : ''} ${bar(10,25,'auto')}
       </div>
     </div>`).join('');
-}
-
-function showSkeletons(){
-  document.getElementById('newsGrid').innerHTML=Array(12).fill(null).map((_,i)=>`
-    <div class="skel-card">
-      <div class="skel-bar" style="height:8px;width:30%"></div>
-      <div class="skel-bar" style="height:3px;width:36px"></div>
-      <div class="skel-bar" style="height:${i===0?22:16}px;width:92%"></div>
-      <div class="skel-bar" style="height:${i===0?22:16}px;width:${i===0?75:65}%"></div>
-      ${i===0?'<div class="skel-bar" style="height:13px;width:85%"></div><div class="skel-bar" style="height:13px;width:70%"></div>':''}
-      <div class="skel-bar" style="height:9px;width:25%;margin-top:auto"></div>
-    </div>`).join('');
-}
-
-function showBanner(msg,type='info'){
-  const el=document.getElementById('infoBanner');
-  const st={
-    error:'background:#fff5f5;border-left:4px solid var(--red);color:#b71c1c',
-    info:'background:#eef4ff;border-left:4px solid #1565C0;color:#0D47A1',
-    warn:'background:#fff8e1;border-left:4px solid #F9A825;color:#795548',
-  };
-  el.style.cssText=(st[type]||st.info)+';border-radius:4px;padding:10px 15px;font-size:13px;font-weight:500';
-  el.textContent=msg;el.style.display='block';
 }
 
 /* ═══════════════════════════════════════════
    READER
 ═══════════════════════════════════════════ */
-let currentStories=[];
-let filteredStories=[];
-let currentSlide=0;
-let readerOpen=false;
-let allArticles=[];  // all fetched, for perspective matching
+function openReader(idx) {
+  cur = idx; isOpen = true;
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  buildTrack(); gotoSlide(idx, false);
+}
+function closeReader() {
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = ''; isOpen = false;
+}
+function bgClose(e) { if (e.target === document.getElementById('overlay')) closeReader(); }
 
-function openReader(idx){
-  currentSlide=idx;
-  readerOpen=true;
-  document.getElementById('readerOverlay').classList.add('open');
-  document.body.style.overflow='hidden';
-  buildSlideTrack();
-  gotoSlide(idx,false);
+function buildTrack() {
+  document.getElementById('track').innerHTML = view.map((_, i) =>
+    `<div class="slide" id="sl${i}">
+       <div class="art-loading"><div class="spinner"></div><span>Synthesising…</span></div>
+     </div>`
+  ).join('');
 }
 
-function closeReader(){
-  document.getElementById('readerOverlay').classList.remove('open');
-  document.body.style.overflow='';
-  readerOpen=false;
-}
-function closeReaderIfBg(e){
-  if(e.target===document.getElementById('readerOverlay')) closeReader();
-}
+function gotoSlide(idx, animate=true) {
+  if (idx < 0 || idx >= view.length) return;
+  cur = idx;
+  const track = document.getElementById('track');
+  if (!animate) track.style.transition = 'none';
+  track.style.transform = `translateX(-${idx * 100}%)`;
+  if (!animate) requestAnimationFrame(() => { track.style.transition = ''; });
 
-function buildSlideTrack(){
-  const track=document.getElementById('slideTrack');
-  track.innerHTML=filteredStories.map((_,i)=>`
-    <div class="slide" id="slide-${i}">
-      <div class="art-loading" id="loading-${i}">
-        <div class="spinner"></div>
-        <span>Building article…</span>
-      </div>
-    </div>`).join('');
-}
+  const cl = view[idx];
+  document.getElementById('rBadge').textContent = cl.pivot.cat;
+  document.getElementById('rInfo').textContent = `${idx+1} of ${view.length}`;
+  document.getElementById('pTxt').textContent  = `${idx+1} / ${view.length}`;
+  document.getElementById('pFill').style.width = ((idx+1)/view.length*100) + '%';
+  document.getElementById('arrL').disabled = idx === 0;
+  document.getElementById('arrR').disabled = idx === view.length - 1;
+  document.getElementById('fL').disabled   = idx === 0;
+  document.getElementById('fR').disabled   = idx === view.length - 1;
 
-function gotoSlide(idx,animate=true){
-  if(idx<0||idx>=filteredStories.length) return;
-  currentSlide=idx;
-  const track=document.getElementById('slideTrack');
-  if(!animate) track.style.transition='none';
-  track.style.transform=`translateX(-${idx*100}%)`;
-  if(!animate) setTimeout(()=>track.style.transition='',50);
-
-  // Update UI
-  const cat=filteredStories[idx]?.cat||'India';
-  document.getElementById('readerCatBadge').textContent=cat;
-  document.getElementById('readerCatBadge').style.background=catColor(cat);
-  document.getElementById('readerNavLabel').textContent=`${idx+1} of ${filteredStories.length}`;
-  document.getElementById('progressText').textContent=`${idx+1} / ${filteredStories.length}`;
-  document.getElementById('progressFill').style.width=((idx+1)/filteredStories.length*100)+'%';
-  document.getElementById('arrowLeft').disabled=idx===0;
-  document.getElementById('arrowRight').disabled=idx===filteredStories.length-1;
-
-  // Scroll slide to top
-  const slide=document.getElementById(`slide-${idx}`);
-  if(slide) slide.scrollTop=0;
-
-  renderSlideContent(idx);
+  const slide = document.getElementById(`sl${idx}`);
+  if (slide) { slide.scrollTop = 0; renderSlide(idx); }
 }
 
-function renderCurrentSlide(){renderSlideContent(currentSlide);}
+function nav(d) { gotoSlide(cur + d); }
 
-function renderSlideContent(idx){
-  const slide=document.getElementById(`slide-${idx}`);
-  if(!slide) return;
-  const item=filteredStories[idx];
-  if(!item) return;
+function renderSlide(idx) {
+  const slide = document.getElementById(`sl${idx}`);
+  if (!slide) return;
+  const cl = view[idx];
+  if (!cl) { slide.innerHTML = '<div class="art-loading"><span>Not found.</span></div>'; return; }
 
-  const summary     = buildSummary(item);
-  const highlights  = buildHighlights(item);
-  const perspectives= buildPerspectives(item, allArticles);
-  const timeline    = buildTimeline(item);
-  const f           = FONTS.find(x=>x.id===currentFont)||FONTS[0];
+  const art    = cl.pivot;
+  const srcs   = [...new Set(cl.articles.map(a => a.src))];
+  const img    = cl.articles.map(a => a.image).find(Boolean);
+  const summary   = synthesizeSummary(cl);
+  const hls       = synthesizeHighlights(cl);
+  const quotes    = synthesizeQuotes(cl);
+  const persp     = synthesizePerspectives(cl);
+  const tl        = synthesizeTimeline(cl);
 
-  slide.innerHTML=`
-    <div style="font-family:${f.css}">
-      <div class="art-kicker">${catEmoji(item.cat)} ${esc(item.cat)}</div>
-      <div class="art-headline" style="font-family:${f.css}">${esc(item.title)}</div>
+  const sec = (label, html) => html ? `
+    <div class="art-sec">
+      <div class="sec-lbl">${label}</div>
+      ${html}
+    </div>` : '';
 
-      <div class="art-sources">
-        ${perspectives.map(p=>`<span class="art-source-chip">${esc(p.who)}</span>`).join('')}
-      </div>
+  const imgEl = img
+    ? `<img class="art-hero-img" src="${esc(img)}" alt="${esc(art.title)}" onerror="this.style.display='none'">`
+    : `<div class="art-hero-ph">${catEmoji(art.cat)}</div>`;
 
-      <div class="art-dateline">
-        ${formatDate(item.date)}
-      </div>
+  const summaryHTML = summary
+    ? `<div class="art-para">${summary.split(/\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}</div>`
+    : '';
 
-      <!-- SUMMARY -->
-      <div class="art-section">
-        <div class="art-section-title">Summary</div>
-        <p class="art-summary">${esc(summary||item.title)}</p>
-      </div>
+  const hlsHTML = hls.length
+    ? `<ul class="hl-list">${hls.map(h =>
+        `<li>${esc(h.s)}<span class="hl-src">${esc(h.src)}</span></li>`
+      ).join('')}</ul>`
+    : '';
 
-      <!-- FULL CONTENT -->
-      <div class="art-section">
-        <div class="art-section-title">Full Report</div>
-        <p class="art-summary" style="font-size:15px">${esc(item.fullText)}</p>
-      </div>
+  const quotesHTML = quotes.length
+    ? `<div class="quote-list">${quotes.map(q => `
+        <div class="q-card">
+          <div class="q-text">"${esc(q.quote)}"</div>
+          ${q.attr  ? `<div class="q-attr">— ${esc(q.attr)}</div>` : ''}
+          ${q.src   ? `<div class="q-attr" style="margin-top:2px;color:#aaa">${esc(q.src)}</div>` : ''}
+        </div>`).join('')}</div>`
+    : '';
 
-      <!-- HIGHLIGHTS -->
-      ${highlights.length?`
-      <div class="art-section">
-        <div class="art-section-title">Key Highlights</div>
-        <ul class="art-highlights">
-          ${highlights.map(h=>`<li>${esc(h)}</li>`).join('')}
-        </ul>
-      </div>`:''}
+  const perspHTML = persp.length > 1
+    ? `<div class="persp-list">${persp.map(p => `
+        <div class="persp-card">
+          <div class="persp-who">${esc(p.who)}</div>
+          <div class="persp-text">${esc(p.text)}</div>
+        </div>`).join('')}</div>`
+    : '';
 
-      <!-- PERSPECTIVES -->
-      ${perspectives.length>1?`
-      <div class="art-section">
-        <div class="art-section-title">What Different Sources Say</div>
-        <div class="perspective-list">
-          ${perspectives.map(p=>`
-            <div class="perspective-item">
-              <div class="perspective-who">${esc(p.who)}</div>
-              <div class="perspective-text">${esc(p.text)}</div>
-            </div>`).join('')}
-        </div>
-      </div>`:''}
+  const tlHTML = tl.length
+    ? `<div class="tl-wrap">${tl.map(t => `
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-body">
+            <div class="tl-date">${esc(t.label)}</div>
+            <div class="tl-text">${esc(t.text)}</div>
+            <div class="tl-src">${esc(t.src)}</div>
+          </div>
+        </div>`).join('')}</div>`
+    : '';
 
-      <!-- TIMELINE -->
-      ${timeline.length?`
-      <div class="art-section">
-        <div class="art-section-title">Timeline &amp; Background</div>
-        <div class="timeline">
-          ${timeline.map(t=>`
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <div class="tl-body">
-                <div class="tl-date">${esc(t.label)}</div>
-                <div class="tl-text">${esc(t.text)}</div>
-              </div>
-            </div>`).join('')}
-        </div>
-      </div>`:''}
+  const coverageHTML = srcs.length
+    ? `<div class="coverage-grid">${cl.articles.map(a => `
+        <div class="cov-chip">
+          <span>${esc(a.src)}</span>
+          ${timeAgo(a.date)}
+        </div>`).join('')}</div>`
+    : '';
 
-      <div style="height:20px"></div>
-      <div style="font-size:11px;color:var(--meta);border-top:1px solid var(--border);padding-top:12px">
-        Original source: <strong>${esc(item.src)}</strong> · 
-        Fetched from RSS feed · Content may be abbreviated
+  const srcChips = srcs.map(s => `<span class="src-chip">${esc(s)}</span>`).join('');
+
+  slide.innerHTML = `
+    ${imgEl}
+    <div class="art-body">
+      <div class="art-kicker">${catEmoji(art.cat)} ${esc(art.cat)} · ${timeAgo(art.date)}</div>
+      <h1 class="art-headline">${esc(art.title)}</h1>
+      <div class="srcs-row">${srcChips}</div>
+      <div class="art-dateline">${fmtDate(art.date)}</div>
+      ${sec('Summary', summaryHTML)}
+      ${sec('Key Highlights', hlsHTML)}
+      ${sec('Key Quotes', quotesHTML)}
+      ${sec('Different Perspectives', perspHTML)}
+      ${sec('Timeline', tlHTML)}
+      ${sec('Coverage — ' + srcs.length + ' Outlets', coverageHTML)}
+      <div class="art-credit">
+        Synthesised from <strong>${cl.articles.length} article${cl.articles.length>1?'s':''}</strong>
+        across <strong>${srcs.length} Indian outlet${srcs.length>1?'s':''}</strong>:
+        ${srcs.map(s=>esc(s)).join(' · ')}
       </div>
     </div>`;
 }
 
-function navSlide(dir){gotoSlide(currentSlide+dir);}
-
-// Keyboard nav
-document.addEventListener('keydown',e=>{
-  if(!readerOpen) return;
-  if(e.key==='ArrowRight') navSlide(1);
-  if(e.key==='ArrowLeft')  navSlide(-1);
-  if(e.key==='Escape')     closeReader();
+/* ═══════════════════════════════════════════
+   KEYBOARD + SWIPE
+═══════════════════════════════════════════ */
+document.addEventListener('keydown', e => {
+  if (!isOpen) return;
+  if (e.key === 'ArrowRight') nav(1);
+  if (e.key === 'ArrowLeft')  nav(-1);
+  if (e.key === 'Escape')     closeReader();
 });
-
-// Touch swipe
-let touchStartX=0;
-document.getElementById('slideViewport').addEventListener('touchstart',e=>{touchStartX=e.touches[0].clientX;},{passive:true});
-document.getElementById('slideViewport').addEventListener('touchend',e=>{
-  const dx=touchStartX-e.changedTouches[0].clientX;
-  if(Math.abs(dx)>50) navSlide(dx>0?1:-1);
-},{passive:true});
+let _tx = 0;
+document.getElementById('vp').addEventListener('touchstart', e => { _tx = e.touches[0].clientX; }, {passive:true});
+document.getElementById('vp').addEventListener('touchend',   e => {
+  const dx = _tx - e.changedTouches[0].clientX;
+  if (Math.abs(dx) > 48) nav(dx > 0 ? 1 : -1);
+}, {passive:true});
 
 /* ═══════════════════════════════════════════
-   SETTINGS
+   BANNER
 ═══════════════════════════════════════════ */
-function openSettings(){
-  document.getElementById('settingsOverlay').classList.add('open');
-  document.getElementById('settingsPanel').classList.add('open');
+function showBanner(msg, type='info') {
+  const el = document.getElementById('banner');
+  const s = {
+    error: 'background:#fff5f5;border-left:4px solid var(--red);color:#8b0000',
+    warn:  'background:#fff8e1;border-left:4px solid #F9A825;color:#5d4037',
+    info:  'background:#eef4ff;border-left:4px solid #1565C0;color:#0D47A1',
+  };
+  el.style.cssText = (s[type]||s.info) + ';border-radius:var(--rsm);padding:11px 15px;font-size:13px;font-weight:500';
+  el.textContent = msg; el.style.display = 'block';
 }
-function closeSettings(){
-  document.getElementById('settingsOverlay').classList.remove('open');
-  document.getElementById('settingsPanel').classList.remove('open');
-}
-
-/* ═══════════════════════════════════════════
-   CATEGORY FILTER
-═══════════════════════════════════════════ */
-let activeCat='All';
-document.getElementById('catNav').addEventListener('click',e=>{
-  const tab=e.target.closest('.cat-tab');
-  if(!tab) return;
-  activeCat=tab.dataset.cat;
-  document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));
-  tab.classList.add('active');
-  filteredStories=curate(allArticles, activeCat);
-  renderGrid(filteredStories);
-});
-
-/* ═══════════════════════════════════════════
-   FETCH PIPELINE
-═══════════════════════════════════════════ */
-async function doRefresh(){
-  const btn=document.getElementById('refreshBtn');
-  btn.classList.add('spinning');
-  document.getElementById('infoBanner').style.display='none';
-  showSkeletons();
-
-  const rssTasks   =RSS_FEEDS.map(f=>fetchProxy(f.url).then(x=>parseRSS(x,f.src,f.cat)).catch(()=>[]));
-  const redditTasks=REDDIT_FEEDS.map(f=>fetchReddit(f).catch(()=>[]));
-  const [rssRes,redRes]=await Promise.all([Promise.all(rssTasks),Promise.all(redditTasks)]);
-
-  allArticles=[...rssRes.flat(),...redRes.flat()];
-
-  if(allArticles.length<4){
-    showBanner('⚠ Could not load enough articles. Check your internet and try refreshing.','error');
-    document.getElementById('newsGrid').innerHTML='';
-    btn.classList.remove('spinning');
-    return;
-  }
-
-  filteredStories=curate(allArticles,activeCat);
-  renderGrid(filteredStories);
-
-  const rssCount =rssRes.flat().length;
-  const redCount =redRes.flat().length;
-  if(rssCount===0){
-    showBanner('ℹ Newspaper RSS feeds unavailable — showing community sources. Try refreshing later.','warn');
-  } else if(redCount>0&&rssCount<20){
-    showBanner(`ℹ Loaded ${rssCount} articles from Indian newspapers + ${redCount} from community sources.`,'info');
-  }
-
-  btn.classList.remove('spinning');
-}
+function hideBanner() { document.getElementById('banner').style.display = 'none'; }
 
 /* ═══════════════════════════════════════════
    BOOT
 ═══════════════════════════════════════════ */
-(function boot(){
-  const f=FONTS.find(x=>x.id===currentFont)||FONTS[0];
-  document.documentElement.style.setProperty('--reading-font',f.css);
+document.getElementById('topDate').textContent =
+  new Date().toLocaleDateString('en-IN', {weekday:'long',year:'numeric',month:'long',day:'numeric'});
 
-  buildFontOptions();
-
-  document.getElementById('todayDate').textContent=new Date().toLocaleDateString('en-IN',{
-    weekday:'long',year:'numeric',month:'long',day:'numeric'
-  });
-
-  doRefresh();
-})();
+loadAll();
 </script>
 </body>
 </html>
